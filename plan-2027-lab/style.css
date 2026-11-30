@@ -1,0 +1,16 @@
+/* Стили из Claude Design (body → .dc-page) + наведение и служебные правила конвертера. */
+*{box-sizing:border-box}.dc-page{margin:0;font-family:"Golos Text",system-ui,sans-serif;color:#0E0E0E;background:#F4F4F2;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details .chev{transition:transform .25s ease}
+details[open] .chev{transform:rotate(45deg)}
+.hl{background:#FF9E59;padding:0 .18em;border-radius:.18em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+dc-r{display:contents}
+.dc-page:not(.dc-ready) dc-r,.dc-page:not(.dc-ready) [data-dyn]{visibility:hidden}
+.dc-hv1:hover{background:#ffb27f!important}
+.dc-hv2:hover{background:#2b2b2b!important;color:#fff!important}
+.dc-hv3:hover{border-color:#0E0E0E!important}
+.dc-hv4:hover{background:#2b2b2b!important;color:#fff!important}
