@@ -190,7 +190,7 @@ function bindOfferReveal(root) {
   if (!gate || !fallback) return () => {};
   const origin = player ? new URL(player.src).origin : '';
   const videoId = player ? new URL(player.src).pathname.split('/').pop() : '';
-  let revealed = false, waiting, last = null, watched = 0;
+  let revealed = false, waiting, fallbackDeadline, polling, last = null, watched = 0;
   const clearWatch = () => clearTimeout(waiting);
   const showFallback = () => { if (!revealed) fallback.hidden = false; };
   const armFallback = () => { clearWatch(); waiting = setTimeout(showFallback, 12000); };
@@ -198,6 +198,8 @@ function bindOfferReveal(root) {
     if (revealed) return;
     revealed = true;
     clearWatch();
+    clearTimeout(fallbackDeadline);
+    clearInterval(polling);
     gate.hidden = false;
     fallback.hidden = true;
     window.removeEventListener('message', handle);
@@ -205,6 +207,7 @@ function bindOfferReveal(root) {
   const advance = time => {
     if (!Number.isFinite(time)) return;
     const delta = last === null ? 0 : time - last;
+    if (delta < 0 && delta > -0.5) return; // A periodic response can race with an event.
     last = time;
     if (delta > 0 && delta <= 4) watched += delta;
     if (watched >= 20) reveal();
@@ -213,13 +216,14 @@ function bindOfferReveal(root) {
     const data = e.data;
     if (!player || e.origin !== origin || e.source !== player.contentWindow ||
         data?.source !== 'AccelPlayer' || data.videoId !== videoId) return;
+    if (data.action === 'currentTime') { advance(data.value); return; }
     const time = data.value?.currentTime;
     switch (data.event) {
       case 'onReady': clearWatch(); break;
       case 'onUnavailable': clearWatch(); showFallback(); break;
-      case 'onStart':
+      case 'onStart': armFallback(); break;
       case 'onPlay':
-        last = Number.isFinite(time) ? time : null;
+        if (Number.isFinite(time)) last = time;
         armFallback();
         break;
       case 'onPause':
@@ -232,7 +236,9 @@ function bindOfferReveal(root) {
         if (data.value?.playing === true) {
           advance(time);
           if (!revealed) armFallback();
-        } else last = null;
+        } else if (Number.isFinite(time) && time !== 0) {
+          advance(time);
+        }
         break;
       case 'onStop': clearWatch(); showFallback(); break;
     }
@@ -245,9 +251,15 @@ function bindOfferReveal(root) {
   if (player) {
     window.addEventListener('message', handle);
     armFallback();
+    fallbackDeadline = setTimeout(showFallback, 25000);
+    polling = setInterval(() => {
+      player.contentWindow?.postMessage({ action: 'getCurrentTime' }, origin);
+    }, 1000);
   } else showFallback();
   return () => {
     clearWatch();
+    clearTimeout(fallbackDeadline);
+    clearInterval(polling);
     window.removeEventListener('message', handle);
   };
 }
