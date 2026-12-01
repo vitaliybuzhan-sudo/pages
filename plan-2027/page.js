@@ -55,7 +55,7 @@ function render(nodes, scope, handlers) {
 
 // Browser side: mount regions/bindings and drive a Component (DCLogic-like) instance.
 function mount(root, wrap, Comp, spec) {
-  const regions = Array.from(root.querySelectorAll('dc-r')).map((el) => ({ el, tpl: spec.regions[el.dataset.r], html: null, h: [] }));
+  const regions = Array.from(root.querySelectorAll('dc-r')).map((el) => ({ el, tpl: spec.regions[el.dataset.r], html: null, h: [], clockText: null }));
   const binds = Array.from(root.querySelectorAll('[data-bind]')).map((el) => ({ el, b: spec.binds[el.dataset.bind], last: {} }));
   // Bound elements start with their build-time values, so a value only gets written when it really changes.
   binds.forEach((x) => { for (const [k] of x.b.a) x.last[k] = undefined; });
@@ -66,6 +66,9 @@ function mount(root, wrap, Comp, spec) {
     wrap.classList.toggle('ap-ru-ready', vals.ruReady);
     wrap.classList.toggle('ap-rub-display', vals.isRub);
     for (const r of regions) {
+      const number = r.el.dataset.r;
+      const visible = number === '0' ? vals.showCountdown : number === '2' && vals.discount;
+      if (visible && patchClock(r, vals)) continue;
       const h = [];
       const html = render(r.tpl, vals, h);
       r.h = h;
@@ -74,6 +77,7 @@ function mount(root, wrap, Comp, spec) {
       const ae = root.activeElement, fi = ae && r.el.contains(ae) ? ae.getAttribute('data-h') : null;
       r.el.innerHTML = html;
       r.html = html;
+      r.clockText = visible ? findClockText(r) : null;
       if (fi != null) { const f = r.el.querySelector('[data-h="' + fi + '"]'); if (f) f.focus({ preventScroll: true }); }
     }
     for (const x of binds) {
@@ -93,6 +97,24 @@ function mount(root, wrap, Comp, spec) {
       x.last.__init = true;
     }
   };
+  // Timer ticks only change existing text nodes. Dynamic controls and review regions
+  // are rendered at real state transitions, not on every second.
+  const clockRegions = regions.filter((r) => r.el.dataset.r === '0' || r.el.dataset.r === '2');
+  const tick = () => {
+    const now = Date.now(), clock = clockAt(now, comp.props);
+    if (clock.stage !== vals.stage || clock.showCountdown !== vals.showCountdown
+      || (!!checkoutAt(now, 'course', 'ru')) !== vals.ruReady
+      || (!!checkoutAt(now, 'course', 'world')) !== vals.worldReady) {
+      comp.setState({});
+      return;
+    }
+    for (const r of clockRegions) {
+      if ((r.el.dataset.r === '0' ? clock.showCountdown : clock.stage < 2) && !patchClock(r, clock)) {
+        comp.setState({});
+        break;
+      }
+    }
+  };
   const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(doRender); } };
   root.addEventListener('click', (e) => {
     const t = e.target.closest && e.target.closest('[data-h],[data-bind]');
@@ -109,10 +131,31 @@ function mount(root, wrap, Comp, spec) {
   });
   comp = new Comp(spec.props);
   comp.__schedule = schedule;
+  comp.__tick = tick;
   doRender();
   wrap.classList.add('dc-ready');
   if (comp.componentDidMount) comp.componentDidMount();
   return comp;
+}
+
+function findClockText(region) {
+  const spans = Array.from(region.el.querySelectorAll('span')).filter((el) =>
+    el.childNodes.length === 1 && el.firstChild.nodeType === 3
+  );
+  const expected = region.el.dataset.r === '0' ? 9 : 2;
+  return spans.length === expected ? spans.map((el) => el.firstChild) : null;
+}
+
+function patchClock(region, clock) {
+  if (!region.clockText) return false;
+  const text = region.el.dataset.r === '0'
+    ? [clock.countdownLabel, ...clock.countdown.flatMap(({v, l}) => [v, l])]
+    : [clock.stageLabel, clock.stageLeft];
+  text.forEach((value, i) => {
+    const node = region.clockText[i], next = String(value);
+    if (node.data !== next) node.data = next;
+  });
+  return true;
 }
 
 class DCLogic {
@@ -154,8 +197,36 @@ function checkoutAt(now, tier, region) {
   return CHECKOUT_SLUGS[region][tier][stage];
 }
 const checkoutBinds = { 2: ['course', 'world'], 3: ['course', 'ru'], 5: ['workshop', 'world'], 6: ['workshop', 'ru'] };
+function clockAt(now, props) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const plural = (n, forms) => {
+    const a = n % 10, b = n % 100;
+    return forms[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2];
+  };
+  const stage = stageAt(now);
+  const start = Date.parse(props.startDate ?? '2027-01-04T00:00:00+03:00');
+  const end = stage < 2 ? CHECKOUT_STAGES[stage] : start;
+  const total = Math.max(0, Math.floor((end - now) / 1000));
+  const d = Math.floor(total / 86400), h = Math.floor(total / 3600) % 24;
+  const m = Math.floor(total / 60) % 60, s = total % 60;
+  const day = plural(d, ['день', 'дня', 'дней']);
+  return {
+    stage,
+    showCountdown: (props.showCountdown ?? true) && (stage < 2 || now < start),
+    stageLabel: stage < 2 ? 'Цена вырастет ' + (stage === 0 ? '18 декабря' : '1 января') + '. До повышения:' : '',
+    stageLeft: (d > 0 ? d + ' ' + day + ' ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s),
+    countdownLabel: stage < 2 ? 'До повышения цены' : 'До старта потока',
+    countdown: [
+      { v: d, l: day },
+      { v: pad(h), l: plural(h, ['час', 'часа', 'часов']) },
+      { v: pad(m), l: plural(m, ['минута', 'минуты', 'минут']) },
+      { v: pad(s), l: plural(s, ['секунда', 'секунды', 'секунд']) }
+    ]
+  };
+}
+
 class Component extends DCLogic {
-  state = { now: Date.now(), rvFilter: 'all', rvLimit: 12, rvOpen: {}, cur: Component.detectCur() };
+  state = { rvFilter: 'all', rvLimit: 12, rvOpen: {}, cur: Component.detectCur() };
   // Валюта по умолчанию: тенге для часовых поясов Казахстана, рубли для всех остальных
   static detectCur() {
     let tz = '';
@@ -163,7 +234,7 @@ class Component extends DCLogic {
     return ['Asia/Almaty', 'Asia/Qostanay', 'Asia/Aqtobe', 'Asia/Aqtau', 'Asia/Atyrau', 'Asia/Oral', 'Asia/Qyzylorda'].indexOf(tz) >= 0 ? 'kzt' : 'rub';
   }
   componentDidMount() {
-    this.t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    this.t = setInterval(this.__tick, 1000);
     // Спокойное появление блоков при прокрутке, один раз. Без JS и при отключенных анимациях все видно сразу
     try {
       const root = __doc.documentElement;
@@ -220,19 +291,9 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { if (this.onProg) { window.removeEventListener('scroll', this.onProg); window.removeEventListener('resize', this.onProg); } if (this.onScroll) window.removeEventListener('scroll', this.onScroll); clearInterval(this.t); clearTimeout(this.w); if (this.io) this.io.disconnect(); }
   renderVals() {
-    const now = this.state.now;
-    const p = n => String(n).padStart(2, '0');
-    const plural = (n, f) => { const a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; };
-    const split = target => {
-      let s = Math.max(0, Math.floor((target - now) / 1000));
-      const d = Math.floor(s / 86400); s %= 86400;
-      const h = Math.floor(s / 3600); s %= 3600;
-      return { d, h, m: Math.floor(s / 60), s: s % 60 };
-    };
-    // Этапы цен (московское время): до 17 дек включительно, 18–31 дек, с 1 янв
-    const ends = CHECKOUT_STAGES;
-    const start = new Date(this.props.startDate ?? '2027-01-04T00:00:00+03:00').getTime();
-    const stage = stageAt(now);
+    const now = Date.now();
+    const clock = clockAt(now, this.props);
+    const { stage } = clock;
     // Цены по этапам: ранняя, предновогодняя, полная
     const PRICES = {
       rub: { course: [2990, 6290, 12990], ws: [11290, 14490, 20990], sym: '₽' },
@@ -287,9 +348,6 @@ class Component extends DCLogic {
           : 'font-weight:700;font-size:clamp(14px,2.2vw,26px);' + (past ? 'color:#777;text-decoration:line-through' : 'color:#fff'))
       };
     });
-    const left = split(stage < 2 ? ends[stage] : start);
-    const leftStr = (left.d > 0 ? left.d + ' ' + plural(left.d, ['день', 'дня', 'дней']) + ' ' : '') + p(left.h) + ':' + p(left.m) + ':' + p(left.s);
-    const nextUp = stage < 2 ? (stage === 0 ? '18 декабря' : '1 января') : '';
     // Стена отзывов: фильтр по теме, «Показать еще», «Читать полностью»
     const rvTags = [['all', 'Все'], ['S', 'Системы и инструменты'], ['V', 'Ценности и цели'], ['T', 'Тревога и прокрастинация'], ['O', 'О курсе в целом']];
     const rvF = this.state.rvFilter, rvLimit = this.state.rvLimit, rvOpen = this.state.rvOpen;
@@ -337,31 +395,18 @@ class Component extends DCLogic {
       reviewsMore: rvRest > 0,
       reviewsMoreLabel: 'Показать еще ' + Math.min(12, rvRest),
       showMoreReviews: () => this.setState({ rvLimit: this.state.rvLimit + 12 }),
-      showCountdown: (this.props.showCountdown ?? true) && (stage < 2 || now < start),
+      ...clock, worldReady,
       openFirst: this.props.openFirstModule ?? true,
       discount: stage < 2,
       course: tariff('course', 'light'), ws: tariff('ws', 'dark'),
       timeline,
-      stageLabel: stage < 2 ? 'Цена вырастет ' + nextUp + '. До повышения:' : '',
-      stageLeft: leftStr,
-      countdownLabel: stage < 2 ? 'До повышения цены' : 'До старта потока',
-      countdown: [
-        { v: left.d, l: plural(left.d, ['день', 'дня', 'дней']) },
-        { v: p(left.h), l: plural(left.h, ['час', 'часа', 'часов']) },
-        { v: p(left.m), l: plural(left.m, ['минута', 'минуты', 'минут']) },
-        { v: p(left.s), l: plural(left.s, ['секунда', 'секунды', 'секунд']) }
-      ]
+
     };
   }
 }
 
 export default function init(root, host) {
   const wrap = root.querySelector('.dc-page');
-  // Opt-in iPhone test: change only the page header, never ordinary visits.
-  if (new URLSearchParams(window.location.search).get('scroll-test') === 'header') {
-    const header = wrap.querySelector('header');
-    if (header) header.style.setProperty('position', 'static', 'important');
-  }
   // Шрифты: @font-face внутри shadow root не работает, поэтому ссылка идет в <head> страницы
   const fontsCss = FONTS.map((href) => new Promise((res) => {
     let l = document.querySelector('link[href="' + href + '"]');
