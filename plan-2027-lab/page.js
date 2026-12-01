@@ -132,6 +132,20 @@ const PRICES = {
   kzt: { course: [16490, 33990, 69990], ws: [60990, 78990, 113990], total: 132990, full: 177990, sym: '₸' }
 };
 const OFFER_WINDOW_MS = 48 * 60 * 60 * 1000;
+const OFFER_VISIT_KEY = 'plan-2027-lab:first-visit:v1';
+function firstOfferVisit(now) {
+  const pageOpened = Number(window.performance?.timeOrigin);
+  const first = Number.isFinite(pageOpened) && pageOpened > 0 && pageOpened <= now ? pageOpened : now;
+  for (const key of ['localStorage', 'sessionStorage']) {
+    try {
+      const store = window[key], previous = Number(store.getItem(OFFER_VISIT_KEY));
+      if (Number.isFinite(previous) && previous > 0) return previous;
+      store.setItem(OFFER_VISIT_KEY, String(first));
+      return first;
+    } catch {}
+  }
+  return first;
+}
 const formatCountdown = ms => {
   const s = Math.max(0, Math.ceil(ms / 1000));
   return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
@@ -139,7 +153,7 @@ const formatCountdown = ms => {
 };
 
 class Component extends DCLogic {
-  state = { now: Date.now(), cur: Component.detectCur(), q: Component.readQuery() };
+  state = { now: Date.now(), opened: firstOfferVisit(Date.now()), cur: Component.detectCur(), q: Component.readQuery() };
   // Валюта по умолчанию: тенге для часовых поясов Казахстана, рубли для остальных
   static detectCur() {
     let tz = '';
@@ -162,7 +176,7 @@ class Component extends DCLogic {
     const ends = [new Date('2026-12-18T00:00:00+03:00').getTime(), new Date('2027-01-01T00:00:00+03:00').getTime()];
     const st = this.props.stage ?? 'auto';
     const stage = st !== 'auto' ? Number(st) : paid < ends[0] ? 0 : paid < ends[1] ? 1 : 2;
-    const expired = (this.props.expired ?? false) || (q.paid !== null && now >= q.paid + OFFER_WINDOW_MS);
+    const expired = (this.props.expired ?? false) || now >= this.state.opened + OFFER_WINDOW_MS;
     const cur = this.state.cur, P = PRICES[cur];
     const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + P.sym;
     const curBtns = [['rub', '₽ Рубли'], ['kzt', '₸ Тенге']].map(([id, label]) => ({
@@ -292,9 +306,8 @@ export default function init(root, host) {
   const timer = root.querySelector('[data-offer-countdown]');
   const hint = root.querySelector('[data-offer-countdown-hint]');
   const digits = root.querySelector('[data-offer-countdown-digits]');
-  const paid = comp.state.q.paid;
-  if (timer && hint && digits && paid !== null && !comp.props.expired) {
-    const deadline = paid + OFFER_WINDOW_MS;
+  if (timer && hint && digits && !comp.props.expired) {
+    const deadline = comp.state.opened + OFFER_WINDOW_MS;
     const tick = () => {
       const now = Date.now(), remaining = deadline - now;
       if (remaining <= 0) {
