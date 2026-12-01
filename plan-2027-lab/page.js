@@ -122,7 +122,7 @@ class DCLogic {
   }
 }
 
-const SPEC = {"props":{"tariff":"course","stage":"auto","expired":false,"videoLength":"4 мин"},"regions":[[{"t":"if","e":"showWorkshop","k":[{"t":"el","tag":"li","a":[["style","display:flex;gap:12px;align-items:flex-start"]],"k":[{"t":"el","tag":"span","a":[["aria-hidden","true"],["style","flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#FFE7D6;color:#C25E14;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700"]],"k":[{"t":"x","v":"✓"}]},{"t":"el","tag":"span","a":[["style","display:flex;flex-direction:column;gap:2px"]],"k":[{"t":"el","tag":"span","a":[["style","font-weight:500"]],"k":[{"t":"x","v":"Воркшоп «Глобальный план»"}]},{"t":"el","tag":"span","a":[["style","font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"10 января, 6 часов живой работы"}]}]}]}]}],[{"t":"if","e":"active","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:22px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:8px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["role","group"],["aria-label","Валюта"],["style","align-self:flex-start;display:flex;gap:4px;padding:4px;margin-bottom:6px;border:1px solid #d6d6d6;border-radius:999px"]],"k":[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"Доплата"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(38px,6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap"]],"k":[{"t":"s","v":"{{ topUp }}"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A;text-wrap:pretty"]],"k":[{"t":"s","v":"Курс уже оплачен, вы доплачиваете только разницу. Всего за год — {{ total }} вместо "},{"t":"el","tag":"s","a":[],"k":[{"t":"s","v":"{{ full }}"}]},{"t":"x","v":"."}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#F4F4F2;border-radius:16px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"svg","a":[["width","20"],["height","20"],["viewBox","0 0 20 20"],["aria-hidden","true"],["style","flex:none;margin-top:1px"]],"k":[{"t":"el","tag":"circle","a":[["cx","10"],["cy","10"],["r","8.25"],["fill","none"],["stroke","#0E0E0E"],["stroke-width","1.5"]],"k":[]},{"t":"el","tag":"path","a":[["d","M10 5.5V10l3 2"],["fill","none"],["stroke","#0E0E0E"],["stroke-width","1.5"],["stroke-linecap","round"]],"k":[]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:2px"]],"k":[{"t":"x","v":"\n              "},{"t":"el","tag":"span","a":[["style","font-size:16px;font-weight:600"]],"k":[{"t":"s","v":"Осталось {{ left }}"}]},{"t":"x","v":"\n              "},{"t":"el","tag":"span","a":[["style","font-size:14px;color:#4A4A4A"]],"k":[{"t":"s","v":"Действует до {{ deadline }}"}]},{"t":"x","v":"\n            "}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:10px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","#"],["style","padding:19px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:18px;font-weight:600;text-decoration:none"],["class","dc-hv2"]],"k":[{"t":"x","v":"Добавить Лабораторию"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","/plan-2027-lab-3"],["style","padding:15px;border:1.5px solid #d6d6d6;color:#0E0E0E;border-radius:16px;text-align:center;font-size:16px;font-weight:500;text-decoration:none"],["class","dc-hv3"]],"k":[{"t":"x","v":"Нет, спасибо, остаюсь с курсом"}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","text-align:center;font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"Разовый платеж, без автосписаний · 14 дней на возврат"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[{"t":"if","e":"expired","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:14px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:17px;line-height:1.45;font-weight:500"]],"k":[{"t":"x","v":"Срок предложения закончился."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A"]],"k":[{"t":"x","v":"Курс остается вашим. Лаборатория откроется в следующий набор по обычной цене. Если есть вопросы, напишите "},{"t":"el","tag":"a","a":[["href","https://t.me/vitaliybuzhancom"]],"k":[{"t":"x","v":"менеджеру в Телеграм"}]},{"t":"x","v":"."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"a","a":[["href","#"],["style","padding:16px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:16px;font-weight:600;text-decoration:none"],["class","dc-hv4"]],"k":[{"t":"x","v":"Перейти к курсу"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}]],"binds":[{"a":[],"text":"Виталий о Лаборатории · {{ videoLength }}"}]};
+const SPEC = {"props":{"tariff":"course","stage":"auto","expired":false,"videoLength":"4 мин"},"regions":[[{"t":"if","e":"showWorkshop","k":[{"t":"el","tag":"li","a":[["style","display:flex;gap:12px;align-items:flex-start"]],"k":[{"t":"el","tag":"span","a":[["aria-hidden","true"],["style","flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#FFE7D6;color:#C25E14;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700"]],"k":[{"t":"x","v":"✓"}]},{"t":"el","tag":"span","a":[["style","display:flex;flex-direction:column;gap:2px"]],"k":[{"t":"el","tag":"span","a":[["style","font-weight:500"]],"k":[{"t":"x","v":"Воркшоп «Глобальный план»"}]},{"t":"el","tag":"span","a":[["style","font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"10 января, 6 часов живой работы"}]}]}]}]}],[{"t":"if","e":"active","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:22px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:8px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["role","group"],["aria-label","Валюта"],["style","align-self:flex-start;display:flex;gap:4px;padding:4px;margin-bottom:6px;border:1px solid #d6d6d6;border-radius:999px"]],"k":[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"Доплата"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(38px,6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap"]],"k":[{"t":"s","v":"{{ topUp }}"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A;text-wrap:pretty"]],"k":[{"t":"s","v":"Курс уже оплачен, вы доплачиваете только разницу. Всего за год — {{ total }} вместо "},{"t":"el","tag":"s","a":[],"k":[{"t":"s","v":"{{ full }}"}]},{"t":"x","v":"."}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:10px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","#"],["style","padding:19px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:18px;font-weight:600;text-decoration:none"],["class","dc-hv2"]],"k":[{"t":"x","v":"Добавить Лабораторию"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","/plan-2027-lab-3"],["style","padding:15px;border:1.5px solid #d6d6d6;color:#0E0E0E;border-radius:16px;text-align:center;font-size:16px;font-weight:500;text-decoration:none"],["class","dc-hv3"]],"k":[{"t":"x","v":"Нет, спасибо, остаюсь с курсом"}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","text-align:center;font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"Разовый платеж, без автосписаний · 14 дней на возврат"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[{"t":"if","e":"expired","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:14px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:17px;line-height:1.45;font-weight:500"]],"k":[{"t":"x","v":"Срок предложения закончился."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A"]],"k":[{"t":"x","v":"Курс остается вашим. Лаборатория откроется в следующий набор по обычной цене. Если есть вопросы, напишите "},{"t":"el","tag":"a","a":[["href","https://t.me/vitaliybuzhancom"]],"k":[{"t":"x","v":"менеджеру в Телеграм"}]},{"t":"x","v":"."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"a","a":[["href","#"],["style","padding:16px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:16px;font-weight:600;text-decoration:none"],["class","dc-hv4"]],"k":[{"t":"x","v":"Перейти к курсу"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}]],"binds":[{"a":[],"text":"Виталий о Лаборатории · {{ videoLength }}"}]};
 const FONTS = ["https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap"];
 let __doc;
 // Цены курса по этапам — как на лендинге. Итог за Лабораторию для участников потока — как $299.
@@ -131,14 +131,12 @@ const PRICES = {
   rub: { course: [2990, 6290, 12990], ws: [11290, 14490, 20990], total: 24490, full: 32990, sym: '₽' },
   kzt: { course: [16490, 33990, 69990], ws: [60990, 78990, 113990], total: 132990, full: 177990, sym: '₸' }
 };
-const plural = (n, f) => { const a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; };
-// Остаток без секунд: «1 день 6 часов», «6 часов 12 минут», «12 минут»
-const leftText = ms => {
-  const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
-  const D = d + ' ' + plural(d, ['день', 'дня', 'дней']), H = h + ' ' + plural(h, ['час', 'часа', 'часов']), M = mi + ' ' + plural(mi, ['минута', 'минуты', 'минут']);
-  return d > 0 ? D + (h > 0 ? ' ' + H : '') : h > 0 ? H + (mi > 0 ? ' ' + M : '') : M;
+const OFFER_WINDOW_MS = 48 * 60 * 60 * 1000;
+const formatCountdown = ms => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+    .map(n => String(n).padStart(2, '0')).join(':');
 };
-const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
 class Component extends DCLogic {
   state = { now: Date.now(), cur: Component.detectCur(), q: Component.readQuery() };
@@ -154,11 +152,9 @@ class Component extends DCLogic {
       const s = new URLSearchParams(window.location.search);
       const paid = s.get('paid');
       const ms = paid ? (/^\d+$/.test(paid) ? Number(paid) : Date.parse(paid)) : NaN;
-      return { t: s.get('t'), paid: isNaN(ms) ? null : ms };
+      return { t: s.get('t'), paid: Number.isFinite(ms) && ms > 0 && ms <= Date.now() ? ms : null };
     } catch (e) { return { t: null, paid: null }; }
   }
-  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 60000); }
-  componentWillUnmount() { clearInterval(this.t); }
   renderVals() {
     const q = this.state.q, now = this.state.now;
     const tariff = q.t === 'ws' || q.t === 'course' ? q.t : (this.props.tariff ?? 'course');
@@ -166,11 +162,9 @@ class Component extends DCLogic {
     const ends = [new Date('2026-12-18T00:00:00+03:00').getTime(), new Date('2027-01-01T00:00:00+03:00').getTime()];
     const st = this.props.stage ?? 'auto';
     const stage = st !== 'auto' ? Number(st) : paid < ends[0] ? 0 : paid < ends[1] ? 1 : 2;
-    const deadlineMs = paid + 48 * 3600 * 1000;
-    const expired = (this.props.expired ?? false) || now > deadlineMs;
+    const expired = (this.props.expired ?? false) || (q.paid !== null && now >= q.paid + OFFER_WINDOW_MS);
     const cur = this.state.cur, P = PRICES[cur];
     const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + P.sym;
-    const d = new Date(deadlineMs), pad = n => String(n).padStart(2, '0');
     const curBtns = [['rub', '₽ Рубли'], ['kzt', '₸ Тенге']].map(([id, label]) => ({
       label, on: id === cur ? 'true' : 'false',
       style: 'padding:7px 14px;border:0;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s;' + (id === cur ? 'background:#0E0E0E;color:#fff' : 'background:transparent;color:#4A4A4A'),
@@ -184,8 +178,6 @@ class Component extends DCLogic {
       topUp: money(P.total - P[tariff][stage]),
       total: money(P.total),
       full: money(P.full),
-      left: leftText(deadlineMs - now),
-      deadline: d.getDate() + ' ' + MONTHS[d.getMonth()] + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
       videoLength: this.props.videoLength ?? '4 мин'
     };
   }
@@ -213,5 +205,32 @@ export default function init(root, host) {
     e.preventDefault();
     el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
-  return mount(root, wrap, Component, SPEC);
+  const comp = mount(root, wrap, Component, SPEC);
+  const timer = root.querySelector('[data-offer-countdown]');
+  const hint = root.querySelector('[data-offer-countdown-hint]');
+  const digits = root.querySelector('[data-offer-countdown-digits]');
+  const paid = comp.state.q.paid;
+  if (timer && hint && digits && paid !== null && !comp.props.expired) {
+    const deadline = paid + OFFER_WINDOW_MS;
+    const tick = () => {
+      const now = Date.now(), remaining = deadline - now;
+      if (remaining <= 0) {
+        clearInterval(comp.t);
+        timer.hidden = true;
+        hint.hidden = false;
+        hint.textContent = 'Срок предложения закончился';
+        comp.setState({ now });
+        return;
+      }
+      digits.textContent = formatCountdown(remaining);
+      timer.hidden = false;
+      hint.hidden = true;
+    };
+    comp.t = setInterval(tick, 1000);
+    tick();
+    comp.componentWillUnmount = () => clearInterval(comp.t);
+  } else if (hint && comp.props.expired) {
+    hint.textContent = 'Срок предложения закончился';
+  }
+  return comp;
 }
