@@ -63,6 +63,8 @@ function mount(root, wrap, Comp, spec) {
   const doRender = () => {
     pending = false;
     vals = comp.renderVals();
+    wrap.classList.toggle('ap-ru-ready', vals.ruReady);
+    wrap.classList.toggle('ap-rub-display', vals.isRub);
     for (const r of regions) {
       const h = [];
       const html = render(r.tpl, vals, h);
@@ -137,8 +139,8 @@ const CHECKOUT_SLUGS = {
     workshop: ['/plan-2027-pay-workshop-world-1', '/plan-2027-pay-workshop-world-2', '/plan-2027-pay-workshop-world-3'],
   },
   ru: {
-    course: [null, null, null],
-    workshop: [null, null, null],
+    course: ['/plan-2027-pay-course-ru-1', '/plan-2027-pay-course-ru-2', '/plan-2027-pay-course-ru-3'],
+    workshop: ['/plan-2027-pay-workshop-ru-1', '/plan-2027-pay-workshop-ru-2', '/plan-2027-pay-workshop-ru-3'],
   },
 };
 const LESSON_REGISTRATION = null;
@@ -236,7 +238,7 @@ class Component extends DCLogic {
     };
     const cur = this.props.currency && this.props.currency !== 'auto' && !this.state.curPicked ? this.props.currency : this.state.cur;
     const prices = PRICES[cur];
-    const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0' + prices.sym;
+    const money = n => (cur === 'rub' ? '≈\u00a0' : '') + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0' + prices.sym;
     const curBtns = (onBg, onFg, offFg) => [['rub', '₽ Рубли'], ['kzt', '₸ Тенге']].map(([id, label]) => ({
       label, on: id === cur ? 'true' : 'false',
       style: 'padding:7px 14px;border:0;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s;' + (id === cur ? 'background:' + onBg + ';color:' + onFg : 'background:transparent;color:' + offFg),
@@ -311,14 +313,17 @@ class Component extends DCLogic {
       };
     });
     const rvRest = Math.max(0, rvList.length - rvLimit);
+    const ruReady = !!checkoutAt(now, 'course', 'ru');
+    const worldReady = !!checkoutAt(now, 'course', 'world');
     const checkoutLinks = {};
     for (const [key, tier, region] of [['courseWorld','course','world'],['courseRu','course','ru'],['workshopWorld','workshop','world'],['workshopRu','workshop','ru']]) {
       const url = checkoutAt(now, tier, region);
       checkoutLinks[key + 'Url'] = url ?? '#';
-      checkoutLinks[key + 'Style'] = url ? ((region === 'ru') === isRub ? payMain : payAlt) : 'display:none!important';
+      checkoutLinks[key + 'Style'] = url ? (!ruReady || !worldReady || (region === 'ru') === isRub ? payMain : payAlt) : 'display:none!important';
     }
     return {
       ...checkoutLinks,
+      ruReady, isRub,
       lessonUrl: LESSON_REGISTRATION ?? '#',
       curLight, curDark,
       reviewFilters, reviewCards,
