@@ -65,6 +65,31 @@
     return fit;
   }
 
+  // This long landing must not re-layout on every iOS toolbar height change.
+  // Keep the original loader behavior for all other pages.
+  function stableFullbleed(host) {
+    var width, offset = 0;
+    function fit() {
+      var next = document.documentElement.clientWidth;
+      if (width !== next) {
+        width = next;
+        host.style.setProperty('width', width + 'px', 'important');
+      }
+      var left = host.getBoundingClientRect().left;
+      if (Math.abs(left) > 0.5) {
+        offset -= left;
+        host.style.setProperty('margin-left', offset + 'px', 'important');
+      }
+    }
+    function onResize() {
+      if (document.documentElement.clientWidth !== width) fit();
+    }
+    fit();
+    window.addEventListener('resize', onResize, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(document.documentElement);
+    return fit;
+  }
+
   function mount(host) {
     if (host.__ghMounted) return;
     host.__ghMounted = true;
@@ -75,7 +100,7 @@
     var css = { all: 'initial', display: 'block', 'min-height': '100vh' };
     if (host.hasAttribute('data-fullbleed')) css['max-width'] = 'none';
     for (var k in css) host.style.setProperty(k, css[k], 'important');
-    var refit = host.hasAttribute('data-fullbleed') ? fullbleed(host) : function () {};
+    var refit = host.hasAttribute('data-fullbleed') ? (name === 'plan-2027' ? stableFullbleed(host) : fullbleed(host)) : function () {};
     var root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
 
     Promise.all([get(pageBase + 'page.html').then(function (s) { return resolveIncludes(s, pageBase); }),
