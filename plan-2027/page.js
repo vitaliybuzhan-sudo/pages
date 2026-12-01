@@ -387,5 +387,12 @@ export default function init(root, host) {
     e.preventDefault();
     el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+  // On touch/narrow screens keep earlier answers expanded so a lower tap never collapses content above it.
+  if (matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches) {
+    root.querySelectorAll('details[name="program-modules"], details[name="faq"]').forEach((details) => {
+      details.setAttribute('data-ap-detail-group', details.getAttribute('name'));
+      details.removeAttribute('name');
+    });
+  }
   return mount(root, wrap, Component, SPEC);
 }
