@@ -356,6 +356,11 @@ class Component extends DCLogic {
 
 export default function init(root, host) {
   const wrap = root.querySelector('.dc-page');
+  // Opt-in iPhone test: change only the page header, never ordinary visits.
+  if (new URLSearchParams(window.location.search).get('scroll-test') === 'header') {
+    const header = wrap.querySelector('header');
+    if (header) header.style.setProperty('position', 'static', 'important');
+  }
   // Шрифты: @font-face внутри shadow root не работает, поэтому ссылка идет в <head> страницы
   const fontsCss = FONTS.map((href) => new Promise((res) => {
     let l = document.querySelector('link[href="' + href + '"]');
