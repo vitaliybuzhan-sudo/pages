@@ -148,6 +148,7 @@ const RU_INVOICE_KZT = { course: [11564, null, null], workshop: [43663, null, nu
 const CHECKOUT_STAGES = ['2026-12-18T00:00:00+03:00', '2027-01-01T00:00:00+03:00'].map(value => Date.parse(value));
 function stageAt(now) { return now < CHECKOUT_STAGES[0] ? 0 : now < CHECKOUT_STAGES[1] ? 1 : 2; }
 function checkoutAt(now, tier, region) {
+  if (tier !== 'course') return null; // Workshop waits for verified access configuration.
   const stage = stageAt(now);
   if (now < SALES_GO_LIVE || !CHECKOUT_READY[region][stage]) return null;
   return CHECKOUT_SLUGS[region][tier][stage];
@@ -318,7 +319,7 @@ class Component extends DCLogic {
     const worldReady = !!checkoutAt(now, 'course', 'world');
     const checkoutLinks = {};
     const invoiceText = (tier) => {
-      const amount = RU_INVOICE_KZT[tier][stage];
+      const amount = checkoutAt(now, tier, 'ru') ? RU_INVOICE_KZT[tier][stage] : null;
       return amount == null ? '' : 'Счет при оплате из России: ' + String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₸';
     };
     for (const [key, tier, region] of [['courseWorld','course','world'],['courseRu','course','ru'],['workshopWorld','workshop','world'],['workshopRu','workshop','ru']]) {
