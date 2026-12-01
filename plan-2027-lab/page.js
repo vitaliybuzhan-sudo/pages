@@ -183,6 +183,75 @@ class Component extends DCLogic {
   }
 }
 
+function bindOfferReveal(root) {
+  const player = root.querySelector('[data-lab-video]');
+  const gate = root.querySelector('[data-lab-gate]');
+  const fallback = root.querySelector('[data-lab-offer-fallback]');
+  if (!gate || !fallback) return () => {};
+  const origin = player ? new URL(player.src).origin : '';
+  const videoId = player ? new URL(player.src).pathname.split('/').pop() : '';
+  let revealed = false, waiting, last = null, watched = 0;
+  const clearWatch = () => clearTimeout(waiting);
+  const showFallback = () => { if (!revealed) fallback.hidden = false; };
+  const armFallback = () => { clearWatch(); waiting = setTimeout(showFallback, 12000); };
+  const reveal = () => {
+    if (revealed) return;
+    revealed = true;
+    clearWatch();
+    gate.hidden = false;
+    fallback.hidden = true;
+    window.removeEventListener('message', handle);
+  };
+  const advance = time => {
+    if (!Number.isFinite(time)) return;
+    const delta = last === null ? 0 : time - last;
+    last = time;
+    if (delta > 0 && delta <= 4) watched += delta;
+    if (watched >= 20) reveal();
+  };
+  function handle(e) {
+    const data = e.data;
+    if (!player || e.origin !== origin || e.source !== player.contentWindow ||
+        data?.source !== 'AccelPlayer' || data.videoId !== videoId) return;
+    const time = data.value?.currentTime;
+    switch (data.event) {
+      case 'onReady': clearWatch(); break;
+      case 'onUnavailable': clearWatch(); showFallback(); break;
+      case 'onStart':
+      case 'onPlay':
+        last = Number.isFinite(time) ? time : null;
+        armFallback();
+        break;
+      case 'onPause':
+        if (last !== null) advance(time);
+        last = null;
+        clearWatch();
+        break;
+      case 'onSeek': last = Number.isFinite(time) ? time : null; break;
+      case 'onProgress':
+        if (data.value?.playing === true) {
+          advance(time);
+          if (!revealed) armFallback();
+        } else last = null;
+        break;
+      case 'onStop': clearWatch(); showFallback(); break;
+    }
+  }
+  fallback.addEventListener('click', () => {
+    reveal();
+    gate.setAttribute('tabindex', '-1');
+    gate.focus({ preventScroll: true });
+  });
+  if (player) {
+    window.addEventListener('message', handle);
+    armFallback();
+  } else showFallback();
+  return () => {
+    clearWatch();
+    window.removeEventListener('message', handle);
+  };
+}
+
 export default function init(root, host) {
   const wrap = root.querySelector('.dc-page');
   // Шрифты: @font-face внутри shadow root не работает, поэтому ссылка идет в <head> страницы
@@ -206,6 +275,8 @@ export default function init(root, host) {
     el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   const comp = mount(root, wrap, Component, SPEC);
+  const disposeReveal = bindOfferReveal(root);
+  comp.componentWillUnmount = () => { disposeReveal(); clearInterval(comp.t); };
   const timer = root.querySelector('[data-offer-countdown]');
   const hint = root.querySelector('[data-offer-countdown-hint]');
   const digits = root.querySelector('[data-offer-countdown-digits]');
@@ -228,7 +299,6 @@ export default function init(root, host) {
     };
     comp.t = setInterval(tick, 1000);
     tick();
-    comp.componentWillUnmount = () => clearInterval(comp.t);
   } else if (hint && comp.props.expired) {
     hint.textContent = 'Срок предложения закончился';
   }
