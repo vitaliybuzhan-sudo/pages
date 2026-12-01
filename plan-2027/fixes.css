@@ -11,3 +11,7 @@
   .dc-page.ap-rub-display #tariffs [data-bind="1"],
   .dc-page.ap-rub-display #tariffs [data-bind="4"] { font-size: clamp(24px, 7.5vw, 34px) !important; }
 }
+
+.dc-page:not(.ap-rub-display) .ap-rub-invoice,
+.dc-page:not(.ap-ru-ready) .ap-rub-invoice,
+.dc-page .ap-rub-invoice:empty { display: none !important; }
