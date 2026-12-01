@@ -7,7 +7,7 @@ summary::-webkit-details-marker{display:none}
 details[open] .chev{transform:rotate(45deg)}
 h1,h2,h3,p{margin:0}
 ul{margin:0;padding:0;list-style:none}
-@media (max-width:480px){details[name=program-modules]>summary{grid-template-columns:minmax(0,1fr) auto!important;row-gap:6px!important}details[name=program-modules]>summary>span:first-child{grid-column:1/-1}}
+@media (max-width:480px){details:is([name=program-modules],[data-ap-detail-group=program-modules])>summary{grid-template-columns:minmax(0,1fr) auto!important;row-gap:6px!important}details:is([name=program-modules],[data-ap-detail-group=program-modules])>summary>span:first-child{grid-column:1/-1}}
 @media (max-width:640px){.hdr-prog{display:none}.cal-lbl{display:none}.cal-list{display:flex!important}.ap-chart-d{display:none!important}.ap-chart-m{display:block!important}}
 details::details-content{transition:height .35s ease,content-visibility .35s allow-discrete;height:0;overflow:clip}
 details[open]::details-content{height:auto}
