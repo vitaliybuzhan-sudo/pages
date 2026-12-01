@@ -174,7 +174,7 @@ const REVIEWS = [{"n": "Илья", "g": ["O"], "i": [{"l": "Модуль 7 · «
 
 // Only expose confirmed checkout pages. Set each stage to true after its XL page and offer
 // have been verified. Checkout expiry itself is enforced in XL, never by this browser flag.
-const SALES_PAUSED = true; // Owner paused the public launch while mobile scrolling is investigated.
+const SALES_PAUSED = false; // Owner approved the pilot after confirming the iPhone fix.
 const SALES_GO_LIVE = Date.parse('2026-12-01T15:00:00+05:00');
 const CHECKOUT_READY = { world: [true, false, false], ru: [true, false, false] };
 const CHECKOUT_SLUGS = {
