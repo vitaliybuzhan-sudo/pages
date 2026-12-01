@@ -1,1 +1,5 @@
 /* Ручные правки поверх сборки из Claude Design. */
+
+/* Never render unfinished payment or lesson controls, including before page.js has mounted. */
+.dc-page:not(.dc-ready) a.ap-pay,
+.dc-page:not(.ap-lesson-ready) section[data-screen-label="09 Вводный урок"] { display: none !important; }
