@@ -131,6 +131,7 @@ const REVIEWS = [{"n": "Илья", "g": ["O"], "i": [{"l": "Модуль 7 · «
 
 // Only expose confirmed checkout pages. Set each stage to true after its XL page and offer
 // have been verified. Checkout expiry itself is enforced in XL, never by this browser flag.
+const SALES_PAUSED = true; // Owner paused the public launch while mobile scrolling is investigated.
 const SALES_GO_LIVE = Date.parse('2026-12-01T15:00:00+05:00');
 const CHECKOUT_READY = { world: [true, false, false], ru: [true, false, false] };
 const CHECKOUT_SLUGS = {
@@ -149,7 +150,7 @@ const CHECKOUT_STAGES = ['2026-12-18T00:00:00+03:00', '2027-01-01T00:00:00+03:00
 function stageAt(now) { return now < CHECKOUT_STAGES[0] ? 0 : now < CHECKOUT_STAGES[1] ? 1 : 2; }
 function checkoutAt(now, tier, region) {
   const stage = stageAt(now);
-  if (now < SALES_GO_LIVE || !CHECKOUT_READY[region][stage]) return null;
+  if (SALES_PAUSED || now < SALES_GO_LIVE || !CHECKOUT_READY[region][stage]) return null;
   return CHECKOUT_SLUGS[region][tier][stage];
 }
 const checkoutBinds = { 2: ['course', 'world'], 3: ['course', 'ru'], 5: ['workshop', 'world'], 6: ['workshop', 'ru'] };
