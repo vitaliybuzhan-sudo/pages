@@ -152,9 +152,6 @@ function checkoutAt(now, tier, region) {
   if (now < SALES_GO_LIVE || !CHECKOUT_READY[region][stage]) return null;
   return CHECKOUT_SLUGS[region][tier][stage];
 }
-const AP_MOBILE_MEDIA = '(max-width: 767px), (hover: none) and (pointer: coarse)';
-const apMobile = () => matchMedia(AP_MOBILE_MEDIA).matches;
-
 const checkoutBinds = { 2: ['course', 'world'], 3: ['course', 'ru'], 5: ['workshop', 'world'], 6: ['workshop', 'ru'] };
 class Component extends DCLogic {
   state = { now: Date.now(), rvFilter: 'all', rvLimit: 12, rvOpen: {}, cur: Component.detectCur() };
@@ -169,16 +166,15 @@ class Component extends DCLogic {
     // Спокойное появление блоков при прокрутке, один раз. Без JS и при отключенных анимациях все видно сразу
     try {
       const root = __doc.documentElement;
-      if (!apMobile() && 'IntersectionObserver' in window) {
+      if (!('IntersectionObserver' in window)) return;
       root.classList.add('ap-js');
       this.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ap-in'); this.io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
       const watch = () => __doc.querySelectorAll('[data-reveal]:not(.ap-in),[data-stagger]:not(.ap-in)').forEach(el => this.io.observe(el));
       watch(); this.w = setTimeout(watch, 800);
-      }
     } catch (e) {}
     // Стрелка компаса слегка покачивается при прокрутке и плавно возвращается
     try {
-      if (!apMobile() && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let ang = 0, vel = 0, lastY = window.scrollY, raf = 0;
         const step = () => {
           const g = __doc.querySelector('.ap-needle-wob');
@@ -202,7 +198,7 @@ class Component extends DCLogic {
       const charts = () => __doc.querySelectorAll('svg.ap-prog');
       const fitPills = () => charts().forEach(sv => sv.querySelectorAll('.ap-pill').forEach(g => { const t = g.querySelector('text'), r = g.querySelector('rect'); if (!t || !r) return; const b = t.getBBox(), pad = b.height * 0.75; r.setAttribute('x', b.x - pad); r.setAttribute('width', b.width + pad * 2); }));
       (__doc.fonts && __doc.fonts.ready ? __doc.fonts.ready : Promise.resolve()).then(fitPills);
-      if (!apMobile() && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let pend = 0;
         const upd = () => {
           pend = 0; const vh = window.innerHeight;
@@ -392,7 +388,7 @@ export default function init(root, host) {
     el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   // On touch/narrow screens keep earlier answers expanded so a lower tap never collapses content above it.
-  if (apMobile()) {
+  if (matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)').matches) {
     root.querySelectorAll('details[name="program-modules"], details[name="faq"]').forEach((details) => {
       details.setAttribute('data-ap-detail-group', details.getAttribute('name'));
       details.removeAttribute('name');
