@@ -1,1 +1,17 @@
 /* Ручные правки поверх сборки из Claude Design. */
+
+/* Never render unfinished payment or lesson controls, including before page.js has mounted. */
+.dc-page:not(.dc-ready) a.ap-pay,
+.dc-page:not(.ap-lesson-ready) section[data-screen-label="09 Вводный урок"] { display: none !important; }
+
+.dc-page:not(.ap-rub-display) .ap-rub-note,
+.dc-page:not(.ap-ru-ready) .ap-ru-open,
+.dc-page.ap-ru-ready .ap-ru-pending { display: none !important; }
+@media (max-width: 480px) {
+  .dc-page.ap-rub-display #tariffs [data-bind="1"],
+  .dc-page.ap-rub-display #tariffs [data-bind="4"] { font-size: clamp(24px, 7.5vw, 34px) !important; }
+}
+
+.dc-page:not(.ap-rub-display) .ap-rub-invoice,
+.dc-page:not(.ap-ru-ready) .ap-rub-invoice,
+.dc-page .ap-rub-invoice:empty { display: none !important; }
