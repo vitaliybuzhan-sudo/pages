@@ -132,7 +132,7 @@ const REVIEWS = [{"n": "Илья", "g": ["O"], "i": [{"l": "Модуль 7 · «
 // Only expose confirmed checkout pages. Set each stage to true after its XL page and offer
 // have been verified. Checkout expiry itself is enforced in XL, never by this browser flag.
 const SALES_GO_LIVE = Date.parse('2026-12-01T15:00:00+05:00');
-const CHECKOUT_READY = { world: [true, false, false], ru: [true, false, false] };
+const CHECKOUT_READY = { world: [true, false, false], ru: [false, false, false] };
 const CHECKOUT_SLUGS = {
   world: {
     course: ['/plan-2027-pay-course-world-1', '/plan-2027-pay-course-world-2', '/plan-2027-pay-course-world-3'],
