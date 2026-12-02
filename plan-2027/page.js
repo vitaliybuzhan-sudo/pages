@@ -63,6 +63,8 @@ function mount(root, wrap, Comp, spec) {
   const doRender = () => {
     pending = false;
     vals = comp.renderVals();
+    const closedNote = root.getElementById('ap-sales-closed');
+    if (closedNote) closedNote.hidden = !vals.salesClosed;
     wrap.classList.toggle('ap-ru-ready', vals.ruReady);
     wrap.classList.toggle('ap-rub-display', vals.isRub);
     for (const r of regions) {
@@ -176,6 +178,7 @@ const REVIEWS = [{"n": "Илья", "g": ["O"], "i": [{"l": "Модуль 7 · «
 // have been verified. Checkout expiry itself is enforced in XL, never by this browser flag.
 const SALES_PAUSED = false; // Owner approved the pilot after confirming the iPhone fix.
 const SALES_GO_LIVE = Date.parse('2026-12-01T15:00:00+05:00');
+const SALES_CLOSE = Date.parse('2027-01-10T23:00:00+05:00');
 const CHECKOUT_READY = { world: [true, true, true], ru: [true, true, true] };
 const CHECKOUT_SLUGS = {
   world: {
@@ -205,7 +208,7 @@ const CHECKOUT_STAGES = ['2026-12-18T00:00:00+03:00', '2027-01-01T00:00:00+03:00
 function stageAt(now) { return now < CHECKOUT_STAGES[0] ? 0 : now < CHECKOUT_STAGES[1] ? 1 : 2; }
 function checkoutAt(now, tier, region) {
   const stage = stageAt(now);
-  if (SALES_PAUSED || now < SALES_GO_LIVE || !CHECKOUT_READY[region][stage]) return null;
+  if (SALES_PAUSED || now < SALES_GO_LIVE || now >= SALES_CLOSE || !CHECKOUT_READY[region][stage]) return null;
   return withCampaign(CHECKOUT_SLUGS[region][tier][stage]);
 }
 const checkoutBinds = { 2: ['course', 'world'], 3: ['course', 'ru'], 5: ['workshop', 'world'], 6: ['workshop', 'ru'] };
@@ -399,7 +402,7 @@ class Component extends DCLogic {
     }
     return {
       ...checkoutLinks,
-      ruReady, isRub,
+      ruReady, isRub, salesClosed: now >= SALES_CLOSE,
       courseRuInvoice: invoiceText('course'), workshopRuInvoice: invoiceText('workshop'),
       lessonUrl: withCampaign(LESSON_REGISTRATION) ?? '#',
       curLight, curDark,
@@ -456,6 +459,15 @@ export default function init(root, host) {
       details.setAttribute('data-ap-detail-group', details.getAttribute('name'));
       details.removeAttribute('name');
     });
+  }
+  const tariffSection = root.getElementById('tariffs');
+  if (tariffSection) {
+    const message = document.createElement('p');
+    message.id = 'ap-sales-closed';
+    message.hidden = Date.now() < SALES_CLOSE;
+    message.style.cssText = 'max-width:48rem;margin:0 auto 20px;padding:14px 18px;background:#f3f0ea;border-radius:12px;font-size:17px;line-height:1.4;font-weight:600;text-align:center';
+    message.textContent = 'Запись на январский поток закрыта.';
+    tariffSection.prepend(message);
   }
   const mounted = mount(root, wrap, Component, SPEC);
   // On a campaign deep link, queue a single scroll into the shadow tree.
