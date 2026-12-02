@@ -167,6 +167,7 @@ class Component extends DCLogic {
 }
 
 const WATCH_MS = 48 * 3600000;
+const OFFER_DELAY_MS = 90000;
 const WATCH_KEY = 'ap-lesson1-first-open';
 function deadlineFor(storage, now) {
   try {
@@ -176,6 +177,27 @@ function deadlineFor(storage, now) {
   } catch { return null; }
 }
 function leftSeconds(until, now) { return Math.max(0, Math.ceil((until-now)/1000)); }
+function revealOfferAfter(offer, firstOpen, now = () => Date.now()) {
+  if (!offer) return;
+  const deadline = firstOpen + OFFER_DELAY_MS;
+  let job;
+  const check = () => {
+    clearTimeout(job);
+    const delay = deadline - now();
+    if (delay > 0) {
+      job = setTimeout(check, delay);
+      return;
+    }
+    offer.style.removeProperty('visibility');
+    offer.removeAttribute('inert');
+    offer.removeAttribute('aria-hidden');
+    window.removeEventListener('pageshow', check);
+    document.removeEventListener('visibilitychange', check);
+  };
+  window.addEventListener('pageshow', check);
+  document.addEventListener('visibilitychange', check);
+  check();
+}
 function initWatch(root) {
   const q = k => root.querySelector('[data-watch-'+k+']');
   const panel=q('panel'), box=q('frame'), left=q('left'), expires=q('expires'), closed=q('closed'), error=q('error'), loading=q('loading');
@@ -184,6 +206,7 @@ function initWatch(root) {
   const first = Date.now();
   let expiry;
   try { expiry = deadlineFor(window.localStorage, first); } catch { expiry = null; }
+  revealOfferAfter(root.querySelector('[data-watch-offer]'), expiry === null ? first : expiry - WATCH_MS);
   if (expiry === null) { error.hidden=false; return; }
   expires.dateTime = new Date(expiry).toISOString();
   expires.textContent = new Intl.DateTimeFormat('ru-RU',{dateStyle:'long',timeStyle:'short'}).format(expiry);
