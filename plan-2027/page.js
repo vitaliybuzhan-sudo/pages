@@ -176,7 +176,7 @@ const REVIEWS = [{"n": "Илья", "g": ["O"], "i": [{"l": "Модуль 7 · «
 // have been verified. Checkout expiry itself is enforced in XL, never by this browser flag.
 const SALES_PAUSED = false; // Owner approved the pilot after confirming the iPhone fix.
 const SALES_GO_LIVE = Date.parse('2026-12-01T15:00:00+05:00');
-const CHECKOUT_READY = { world: [true, false, false], ru: [true, false, false] };
+const CHECKOUT_READY = { world: [true, true, true], ru: [true, true, true] };
 const CHECKOUT_SLUGS = {
   world: {
     course: ['/plan-2027-pay-course-world-1', '/plan-2027-pay-course-world-2', '/plan-2027-pay-course-world-3'],
@@ -188,7 +188,7 @@ const CHECKOUT_SLUGS = {
   },
 };
 const LESSON_REGISTRATION = null;
-const RU_INVOICE_KZT = { course: [11564, null, null], workshop: [43663, null, null] };
+const RU_INVOICE_KZT = { course: [11564, 24326, 50238], workshop: [43663, 56039, 81177] };
 const CHECKOUT_STAGES = ['2026-12-18T00:00:00+03:00', '2027-01-01T00:00:00+03:00'].map(value => Date.parse(value));
 function stageAt(now) { return now < CHECKOUT_STAGES[0] ? 0 : now < CHECKOUT_STAGES[1] ? 1 : 2; }
 function checkoutAt(now, tier, region) {
