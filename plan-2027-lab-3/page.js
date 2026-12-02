@@ -122,7 +122,7 @@ class DCLogic {
   }
 }
 
-const SPEC = {"props":{"expired":false},"regions":[[{"t":"if","e":"active","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:22px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:8px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["role","group"],["aria-label","Валюта"],["style","align-self:flex-start;display:flex;gap:4px;padding:4px;margin-bottom:6px;border:1px solid #d6d6d6;border-radius:999px"]],"k":[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"За 3 месяца"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(38px,6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap"]],"k":[{"t":"s","v":"{{ price }}"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A;text-wrap:pretty"]],"k":[{"t":"x","v":"Летний большой воркшоп в 3 месяца не входит, он только в годовой Лаборатории."}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#F4F4F2;border-radius:16px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"svg","a":[["width","20"],["height","20"],["viewBox","0 0 20 20"],["aria-hidden","true"],["style","flex:none;margin-top:1px"]],"k":[{"t":"el","tag":"circle","a":[["cx","10"],["cy","10"],["r","8.25"],["fill","none"],["stroke","#0E0E0E"],["stroke-width","1.5"]],"k":[]},{"t":"el","tag":"path","a":[["d","M10 5.5V10l3 2"],["fill","none"],["stroke","#0E0E0E"],["stroke-width","1.5"],["stroke-linecap","round"]],"k":[]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:2px"]],"k":[{"t":"x","v":"\n              "},{"t":"el","tag":"span","a":[["style","font-size:16px;font-weight:600"]],"k":[{"t":"s","v":"Осталось {{ left }}"}]},{"t":"x","v":"\n              "},{"t":"el","tag":"span","a":[["style","font-size:14px;color:#4A4A4A"]],"k":[{"t":"s","v":"Действует до {{ deadline }}"}]},{"t":"x","v":"\n            "}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:10px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","https://t.me/vitaliybuzhancom"],["style","padding:19px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:18px;font-weight:600;text-decoration:none"],["class","dc-hv1"],["target","_blank"],["rel","noopener noreferrer"]],"k":[{"t":"x","v":"Оформить через менеджера"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","https://vitaliybuzhan.xl.ru/"],["style","padding:15px;border:1.5px solid #d6d6d6;color:#0E0E0E;border-radius:16px;text-align:center;font-size:16px;font-weight:500;text-decoration:none"],["class","dc-hv2"]],"k":[{"t":"x","v":"Нет, спасибо, остаюсь с курсом"}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","text-align:center;font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"Разовый платеж, без автосписаний · 14 дней на возврат"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[{"t":"if","e":"expired","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:14px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:17px;line-height:1.45;font-weight:500"]],"k":[{"t":"x","v":"Срок предложения закончился."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A"]],"k":[{"t":"x","v":"Курс остается вашим. Лаборатория откроется в следующий набор по обычной цене. Если есть вопросы, напишите "},{"t":"el","tag":"a","a":[["href","https://t.me/vitaliybuzhancom"]],"k":[{"t":"x","v":"менеджеру в Телеграм"}]},{"t":"x","v":"."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"a","a":[["href","https://vitaliybuzhan.xl.ru/"],["style","padding:16px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:16px;font-weight:600;text-decoration:none"],["class","dc-hv3"]],"k":[{"t":"x","v":"Перейти к курсу"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}]],"binds":[]};
+const SPEC = {"props":{"expired":false},"regions":[[{"t":"if","e":"active","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:22px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:8px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["role","group"],["aria-label","Валюта"],["style","align-self:flex-start;display:flex;gap:4px;padding:4px;margin-bottom:6px;border:1px solid #d6d6d6;border-radius:999px"]],"k":[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"За 3 месяца"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(38px,6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap"]],"k":[{"t":"s","v":"{{ price }}"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A;text-wrap:pretty"]],"k":[{"t":"x","v":"Летний большой воркшоп в 3 месяца не входит, он только в годовой Лаборатории."}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#F4F4F2;border-radius:16px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"svg","a":[["width","20"],["height","20"],["viewBox","0 0 20 20"],["aria-hidden","true"],["style","flex:none;margin-top:1px"]],"k":[{"t":"el","tag":"circle","a":[["cx","10"],["cy","10"],["r","8.25"],["fill","none"],["stroke","#0E0E0E"],["stroke-width","1.5"]],"k":[]},{"t":"el","tag":"path","a":[["d","M10 5.5V10l3 2"],["fill","none"],["stroke","#0E0E0E"],["stroke-width","1.5"],["stroke-linecap","round"]],"k":[]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:2px"]],"k":[{"t":"x","v":"\n              "},{"t":"el","tag":"span","a":[["style","font-size:16px;font-weight:600"]],"k":[{"t":"s","v":"Осталось {{ left }}"}]},{"t":"x","v":"\n              "},{"t":"el","tag":"span","a":[["style","font-size:14px;color:#4A4A4A"]],"k":[{"t":"s","v":"Действует до {{ deadline }}"}]},{"t":"x","v":"\n            "}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:10px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","{{ managerHref }}"],["style","padding:19px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:18px;font-weight:600;text-decoration:none"],["class","dc-hv1"],["target","_blank"],["rel","noopener noreferrer"]],"k":[{"t":"x","v":"Оформить через менеджера"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","https://vitaliybuzhan.xl.ru/"],["style","padding:15px;border:1.5px solid #d6d6d6;color:#0E0E0E;border-radius:16px;text-align:center;font-size:16px;font-weight:500;text-decoration:none"],["class","dc-hv2"]],"k":[{"t":"x","v":"Нет, спасибо, остаюсь с курсом"}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","text-align:center;font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"Разовый платеж, без автосписаний · 14 дней на возврат"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[{"t":"if","e":"expired","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:14px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:17px;line-height:1.45;font-weight:500"]],"k":[{"t":"x","v":"Срок предложения закончился."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A"]],"k":[{"t":"x","v":"Курс остается вашим. Лаборатория откроется в следующий набор по обычной цене. Если есть вопросы, напишите "},{"t":"el","tag":"a","a":[["href","https://t.me/vitaliybuzhancom"]],"k":[{"t":"x","v":"менеджеру в Телеграм"}]},{"t":"x","v":"."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"a","a":[["href","https://vitaliybuzhan.xl.ru/"],["style","padding:16px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:16px;font-weight:600;text-decoration:none"],["class","dc-hv3"]],"k":[{"t":"x","v":"Перейти к курсу"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[{"t":"if","e":"showWorkshop","k":[{"t":"el","tag":"p","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"Воркшоп «Глобальный план» 10 января входит, если на эту дату действует доступ в Лабораторию."}]}]}]],"binds":[]};
 const FONTS = ["https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap"];
 let __doc;
 // Пилотная цена Лаборатории на 3 месяца из Prodamus XL — 38 400 ₸. Рубли — пересчет на утверждении.
@@ -139,30 +139,57 @@ const leftText = ms => {
 };
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
+const OFFER_WINDOW_MS = 48 * 60 * 60 * 1000;
+const OFFER_VISIT_KEY = 'plan-2027-lab:first-visit:v1';
+function firstOfferVisit(now) {
+  const pageOpened = Number(window.performance?.timeOrigin);
+  const first = Number.isFinite(pageOpened) && pageOpened > 0 && pageOpened <= now ? pageOpened : now;
+  for (const key of ['localStorage', 'sessionStorage']) {
+    try {
+      const store = window[key], previous = Number(store.getItem(OFFER_VISIT_KEY));
+      if (Number.isFinite(previous) && previous > 0) return previous;
+      store.setItem(OFFER_VISIT_KEY, String(first));
+      return first;
+    } catch {}
+  }
+  return first;
+}
+
+const TARIFF_NAMES = { course: '«Курс»', ws: '«Курс + Воркшоп»' };
+function managerOfferHref(t, term, cur) {
+  const course = TARIFF_NAMES[t] ? 'Мой тариф: ' + TARIFF_NAMES[t] + '.' : 'Проверьте, пожалуйста, мой тариф.';
+  const currency = cur === 'kzt' ? 'тенге' : 'рубли';
+  const msg = 'Здравствуйте! Я уже оплатил(а) «Антихрупкое планирование». ' + course +
+    ' Хочу оформить Лабораторию ' + term + '. Валюта для оплаты: ' + currency +
+    '. Проверьте, пожалуйста, мой заказ и условия предложения.';
+  return 'https://t.me/vitaliybuzhancom?text=' + encodeURIComponent(msg);
+}
+function readOfferQuery() {
+  const s = new URLSearchParams(window.location.search);
+  const t = s.get('t'), cur = s.get('cur'), stage = s.get('stage'), paid = s.get('paid');
+  const ms = paid ? (/^\d+$/.test(paid) ? Number(paid) : Date.parse(paid)) : NaN;
+  return {
+    t: t === 'course' || t === 'ws' ? t : null,
+    cur: cur === 'rub' || cur === 'kzt' ? cur : null,
+    stage: /^[123]$/.test(stage ?? '') ? Number(stage) - 1 : null,
+    paid: Number.isFinite(ms) && ms > 0 && ms <= Date.now() ? ms : null
+  };
+}
+
 class Component extends DCLogic {
-  state = { now: Date.now(), cur: Component.detectCur(), q: Component.readQuery() };
+  state = { now: Date.now(), opened: firstOfferVisit(Date.now()), cur: readOfferQuery().cur ?? Component.detectCur(), q: readOfferQuery() };
   // Валюта по умолчанию: тенге для часовых поясов Казахстана, рубли для остальных
   static detectCur() {
     let tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     return ['Asia/Almaty', 'Asia/Qostanay', 'Asia/Aqtobe', 'Asia/Aqtau', 'Asia/Atyrau', 'Asia/Oral', 'Asia/Qyzylorda'].indexOf(tz) >= 0 ? 'kzt' : 'rub';
   }
-  // На платформе время оплаты курса приходит в адресе: ?paid=<время оплаты>
-  static readQuery() {
-    try {
-      const s = new URLSearchParams(window.location.search);
-      const paid = s.get('paid');
-      const ms = paid ? (/^\d+$/.test(paid) ? Number(paid) : Date.parse(paid)) : NaN;
-      return { t: s.get('t'), paid: isNaN(ms) ? null : ms };
-    } catch (e) { return { t: null, paid: null }; }
-  }
   componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 60000); }
   componentWillUnmount() { clearInterval(this.t); }
   renderVals() {
     const q = this.state.q, now = this.state.now;
-    const paid = q.paid ?? now;
-    const deadlineMs = paid + 48 * 3600 * 1000;
-    const expired = (this.props.expired ?? false) || now > deadlineMs;
+    const deadlineMs = this.state.opened + OFFER_WINDOW_MS;
+    const expired = (this.props.expired ?? false) || now >= deadlineMs;
     const cur = this.state.cur, P = PRICES[cur];
     const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + P.sym;
     const d = new Date(deadlineMs), pad = n => String(n).padStart(2, '0');
@@ -175,6 +202,8 @@ class Component extends DCLogic {
       curBtns,
       active: !expired,
       expired,
+      showWorkshop: q.t === "course",
+      managerHref: managerOfferHref(q.t, 'на 3 месяца', cur),
       price: money(P.price),
       left: leftText(deadlineMs - now),
       deadline: d.getDate() + ' ' + MONTHS[d.getMonth()] + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes())
