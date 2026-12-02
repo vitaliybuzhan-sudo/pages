@@ -187,7 +187,7 @@ const CHECKOUT_SLUGS = {
     workshop: ['/plan-2027-pay-workshop-ru-1', '/plan-2027-pay-workshop-ru-2', '/plan-2027-pay-workshop-ru-3'],
   },
 };
-const LESSON_REGISTRATION = null;
+const LESSON_REGISTRATION = "/plan-2027-urok";
 const RU_INVOICE_KZT = { course: [11564, 24326, 50238], workshop: [43663, 56039, 81177] };
 const CHECKOUT_STAGES = ['2026-12-18T00:00:00+03:00', '2027-01-01T00:00:00+03:00'].map(value => Date.parse(value));
 function stageAt(now) { return now < CHECKOUT_STAGES[0] ? 0 : now < CHECKOUT_STAGES[1] ? 1 : 2; }
