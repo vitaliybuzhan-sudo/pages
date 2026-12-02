@@ -122,7 +122,7 @@ class DCLogic {
   }
 }
 
-const SPEC = {"props":{"stage":"auto","closed":false},"regions":[[{"t":"if","e":"open","k":[{"t":"x","v":"\n    "},{"t":"el","tag":"div","a":[["style","width:100%;display:flex;flex-direction:column;align-items:center;gap:16px"]],"k":[{"t":"x","v":"\n    "},{"t":"el","tag":"div","a":[["style","display:flex;gap:12px;align-items:flex-start;padding:14px 18px;background:#fff;border-radius:16px"]],"k":[{"t":"x","v":"\n      "},{"t":"el","tag":"svg","a":[["width","20"],["height","20"],["viewBox","0 0 20 20"],["aria-hidden","true"],["style","flex:none;margin-top:1px"]],"k":[{"t":"el","tag":"circle","a":[["cx","10"],["cy","10"],["r","8.25"],["fill","none"],["stroke","#0E0E0E"],["stroke-width","1.5"]],"k":[]},{"t":"el","tag":"path","a":[["d","M10 5.5V10l3 2"],["fill","none"],["stroke","#0E0E0E"],["stroke-width","1.5"],["stroke-linecap","round"]],"k":[]}]},{"t":"x","v":"\n      "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:2px"]],"k":[{"t":"x","v":"\n        "},{"t":"el","tag":"span","a":[["style","font-size:16px;font-weight:600;font-variant-numeric:tabular-nums"]],"k":[{"t":"s","v":"Урок доступен еще {{ left }}"}]},{"t":"x","v":"\n        "},{"t":"el","tag":"span","a":[["style","font-size:14px;color:#4A4A4A"]],"k":[{"t":"s","v":"До {{ deadline }}"}]},{"t":"x","v":"\n      "}]},{"t":"x","v":"\n    "}]},{"t":"x","v":"\n    "},{"t":"el","tag":"div","a":[["style","width:100%;display:flex;flex-direction:column;align-items:center;gap:14px"]],"k":[{"t":"x","v":"\n      "},{"t":"el","tag":"div","a":[["style","position:relative;width:100%;aspect-ratio:16/9;border-radius:clamp(18px,3vw,28px);overflow:hidden;background:#2a2a2a;display:flex;align-items:center;justify-content:center"]],"k":[{"t":"x","v":"\n        "},{"t":"el","tag":"button","a":[["type","button"],["aria-label","Смотреть урок"],["style","width:84px;height:84px;border:0;border-radius:50%;background:#FF9E59;color:#0E0E0E;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.25)"],["class","dc-hv1"]],"k":[{"t":"el","tag":"svg","a":[["width","28"],["height","32"],["viewBox","0 0 28 32"],["aria-hidden","true"]],"k":[{"t":"el","tag":"path","a":[["d","M3 2.5v27L26 16z"],["fill","currentColor"]],"k":[]}]}]},{"t":"x","v":"\n        "},{"t":"el","tag":"span","a":[["style","position:absolute;top:clamp(14px,2.4vw,20px);right:clamp(14px,2.4vw,22px);font-size:13px;color:#bdbdbd"]],"k":[{"t":"x","v":"Здесь будет видео урока"}]},{"t":"x","v":"\n      "}]},{"t":"x","v":"\n      "},{"t":"el","tag":"a","a":[["href","#"],["style","padding:13px 22px;border:1.5px solid #d6d6d6;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;background:#fff"],["class","dc-hv2"]],"k":[{"t":"x","v":"Скачать конспект урока"}]},{"t":"x","v":"\n    "}]},{"t":"x","v":"\n    "}]},{"t":"x","v":"\n    "}]}],[{"t":"if","e":"closed","k":[{"t":"x","v":"\n    "},{"t":"el","tag":"div","a":[["style","width:100%;max-width:560px;background:#fff;border-radius:28px;padding:clamp(24px,4vw,36px);display:flex;flex-direction:column;gap:12px;text-align:center"]],"k":[{"t":"x","v":"\n      "},{"t":"el","tag":"h2","a":[["style","font-family:Unbounded,sans-serif;font-weight:700;font-size:20px"]],"k":[{"t":"x","v":"Урок закрылся"}]},{"t":"x","v":"\n      "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A"]],"k":[{"t":"x","v":"48 часов на просмотр прошли. Весь курс, включая этот урок, открывается после оплаты."}]},{"t":"x","v":"\n    "}]},{"t":"x","v":"\n    "}]}],[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}],[{"t":"if","e":"hasNext","k":[{"t":"el","tag":"p","a":[["style","padding:12px 14px;background:#F4F4F2;border-radius:14px;font-size:15px;line-height:1.45"]],"k":[{"t":"s","v":"{{ nextNote }}"}]}]}]],"binds":[{"a":[],"text":"{{ course }}"},{"a":[],"text":"{{ ws }}"}]};
+const SPEC = {"props":{"stage":"auto","closed":false},"regions":[[],[],[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}],[{"t":"if","e":"hasNext","k":[{"t":"el","tag":"p","a":[["style","padding:12px 14px;background:#F4F4F2;border-radius:14px;font-size:15px;line-height:1.45"]],"k":[{"t":"s","v":"{{ nextNote }}"}]}]}]],"binds":[{"a":[],"text":"{{ course }}"},{"a":[],"text":"{{ ws }}"}]};
 const FONTS = ["https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap"];
 let __doc;
 // Цены и этапы — как на лендинге (московское время)
@@ -139,23 +139,9 @@ const leftText = ms => {
 };
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 class Component extends DCLogic {
-  state = { cur: Component.detectCur(), reg: Component.regTime(), now: Date.now() };
-  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  state = { cur: Component.detectCur(), now: Date.now() };
+  componentDidMount() { this.t = setInterval(() => this.setState({ now: Date.now() }), 10000); }
   componentWillUnmount() { clearInterval(this.t); }
-  // Время регистрации: из адреса (?reg=<время>), иначе первое открытие урока в этом браузере
-  static regTime() {
-    let t = NaN;
-    try {
-      const v = new URLSearchParams(window.location.search).get('reg');
-      if (v) t = /^\d+$/.test(v) ? Number(v) : Date.parse(v);
-    } catch (e) {}
-    if (!isNaN(t)) return t;
-    try {
-      const k = 'ap-lesson1-first-open', saved = Number(window.localStorage.getItem(k));
-      if (saved) return saved;
-      const n = Date.now(); window.localStorage.setItem(k, String(n)); return n;
-    } catch (e) { return Date.now(); }
-  }
   static detectCur() {
     let tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
@@ -176,19 +162,59 @@ class Component extends DCLogic {
     const nextNote = stage === 0
       ? 'Это ранняя цена до 17 декабря. С 18 декабря курс будет стоить ' + money(P.course[1]) + ', с 1 января — ' + money(P.course[2]) + '.'
       : stage === 1 ? 'Это цена до 31 декабря. С 1 января курс будет стоить ' + money(P.course[2]) + '.' : '';
-    const until = this.state.reg + 48 * 3600 * 1000, d = new Date(until), pad = n => String(n).padStart(2, '0');
-    const closed = (this.props.closed ?? false) || now > until;
-    return {
-      curBtns, course: money(P.course[stage]), ws: money(P.ws[stage]), hasNext: stage < 2, nextNote,
-      open: !closed, closed,
-      left: (() => { const t = Math.max(0, Math.floor((until - now) / 1000)), d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
-        return (d > 0 ? d + ' ' + plural(d, ['день', 'дня', 'дней']) + ' ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec); })(),
-      deadline: d.getDate() + ' ' + MONTHS[d.getMonth()] + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes())
-    };
+    return { curBtns, course: money(P.course[stage]), ws: money(P.ws[stage]), hasNext: stage < 2, nextNote };
   }
 }
 
+const WATCH_MS = 48 * 3600000;
+const WATCH_KEY = 'ap-lesson1-first-open';
+function deadlineFor(storage, now) {
+  try {
+    if (storage.getItem(WATCH_KEY) === null) storage.setItem(WATCH_KEY, String(now));
+    const first = Number(storage.getItem(WATCH_KEY));
+    return Number.isSafeInteger(first) && first > 0 && first <= now ? first + WATCH_MS : null;
+  } catch { return null; }
+}
+function leftSeconds(until, now) { return Math.max(0, Math.ceil((until-now)/1000)); }
+function initWatch(root) {
+  const q = k => root.querySelector('[data-watch-'+k+']');
+  const panel=q('panel'), box=q('frame'), left=q('left'), expires=q('expires'), closed=q('closed'), error=q('error'), loading=q('loading');
+  if (![panel,box,left,expires,closed,error,loading].every(Boolean)) return;
+  loading.hidden = true;
+  const first = Date.now();
+  let expiry;
+  try { expiry = deadlineFor(window.localStorage, first); } catch { expiry = null; }
+  if (expiry === null) { error.hidden=false; return; }
+  expires.dateTime = new Date(expiry).toISOString();
+  expires.textContent = new Intl.DateTimeFormat('ru-RU',{dateStyle:'long',timeStyle:'short'}).format(expiry);
+  let last=first, timer;
+  const tick=()=>{
+    last = Math.max(last, Date.now());
+    const s = leftSeconds(expiry,last);
+    if (!s) {
+      box.replaceChildren(); panel.hidden=true; closed.hidden=false;
+      clearInterval(timer);
+      return false;
+    }
+    const d=Math.floor(s/86400);
+    left.textContent = (d ? d+' '+plural(d,['день','дня','дней'])+' ' : '')+[Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':');
+    return true;
+  };
+  if (!tick()) return;
+  const frame=document.createElement('iframe');
+  frame.title='Зачем вообще что-то планировать?';
+  frame.allow='accelerometer; fullscreen; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  frame.allowFullscreen=true;
+  frame.style.cssText='display:block;width:100%;height:100%;border:0';
+  frame.src='https://v.lpxl.ru/v/f58gjCgerEugHLZx8Lj35w?showTitle=false&showControls=true&muted=false&autoplay=false';
+  box.replaceChildren(frame); panel.hidden=false;
+  timer=setInterval(tick,250);
+  window.addEventListener('pageshow',tick);
+  document.addEventListener('visibilitychange',tick);
+}
+
 export default function init(root, host) {
+  initWatch(root);
   const wrap = root.querySelector('.dc-page');
   // Шрифты: @font-face внутри shadow root не работает, поэтому ссылка идет в <head> страницы
   const fontsCss = FONTS.map((href) => new Promise((res) => {
