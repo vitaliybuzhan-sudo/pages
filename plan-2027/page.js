@@ -187,6 +187,18 @@ const CHECKOUT_SLUGS = {
     workshop: ['/plan-2027-pay-workshop-ru-1', '/plan-2027-pay-workshop-ru-2', '/plan-2027-pay-workshop-ru-3'],
   },
 };
+const AP_MARKETING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+function withCampaign(path, query = typeof location === 'undefined' ? '' : location.search) {
+  if (!path || !/^\/plan-2027-(?:pay-|urok)/.test(path)) return path;
+  const incoming = new URLSearchParams(query);
+  const attrs = new URLSearchParams();
+  for (const key of AP_MARKETING_KEYS) {
+    const value = incoming.get(key);
+    if (value && value.length <= 120 && /^[\p{L}\p{N}_. +\-]+$/u.test(value)) attrs.set(key, value);
+  }
+  const encoded = attrs.toString();
+  return encoded ? path + '?' + encoded : path;
+}
 const LESSON_REGISTRATION = "/plan-2027-urok";
 const RU_INVOICE_KZT = { course: [11564, 24326, 50238], workshop: [43663, 56039, 81177] };
 const CHECKOUT_STAGES = ['2026-12-18T00:00:00+03:00', '2027-01-01T00:00:00+03:00'].map(value => Date.parse(value));
@@ -194,7 +206,7 @@ function stageAt(now) { return now < CHECKOUT_STAGES[0] ? 0 : now < CHECKOUT_STA
 function checkoutAt(now, tier, region) {
   const stage = stageAt(now);
   if (SALES_PAUSED || now < SALES_GO_LIVE || !CHECKOUT_READY[region][stage]) return null;
-  return CHECKOUT_SLUGS[region][tier][stage];
+  return withCampaign(CHECKOUT_SLUGS[region][tier][stage]);
 }
 const checkoutBinds = { 2: ['course', 'world'], 3: ['course', 'ru'], 5: ['workshop', 'world'], 6: ['workshop', 'ru'] };
 function clockAt(now, props) {
@@ -389,7 +401,7 @@ class Component extends DCLogic {
       ...checkoutLinks,
       ruReady, isRub,
       courseRuInvoice: invoiceText('course'), workshopRuInvoice: invoiceText('workshop'),
-      lessonUrl: LESSON_REGISTRATION ?? '#',
+      lessonUrl: withCampaign(LESSON_REGISTRATION) ?? '#',
       curLight, curDark,
       reviewFilters, reviewCards,
       reviewsMore: rvRest > 0,
@@ -445,5 +457,20 @@ export default function init(root, host) {
       details.removeAttribute('name');
     });
   }
-  return mount(root, wrap, Component, SPEC);
+  const mounted = mount(root, wrap, Component, SPEC);
+  // On a campaign deep link, queue a single scroll into the shadow tree.
+  const initialHash = window.location.hash;
+  if (/^#[a-z0-9-]+$/i.test(initialHash)) {
+    let interacted = false;
+    const stop = () => { interacted = true; };
+    const gestures = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+    gestures.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+    const go = () => {
+      gestures.forEach((type) => window.removeEventListener(type, stop));
+      const element = root.getElementById(initialHash.slice(1));
+      if (!interacted && element && window.location.hash === initialHash) element.scrollIntoView({ behavior: 'instant' });
+    };
+    ready.then(() => requestAnimationFrame(go), () => requestAnimationFrame(go));
+  }
+  return mounted;
 }
