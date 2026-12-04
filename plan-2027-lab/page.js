@@ -122,7 +122,7 @@ class DCLogic {
   }
 }
 
-const SPEC = {"props":{"tariff":"course","stage":"auto","expired":false,"videoLength":"4 мин"},"regions":[[{"t":"if","e":"showWorkshop","k":[{"t":"el","tag":"li","a":[["style","display:flex;gap:12px;align-items:flex-start"]],"k":[{"t":"el","tag":"span","a":[["aria-hidden","true"],["style","flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#FFE7D6;color:#C25E14;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700"]],"k":[{"t":"x","v":"✓"}]},{"t":"el","tag":"span","a":[["style","display:flex;flex-direction:column;gap:2px"]],"k":[{"t":"el","tag":"span","a":[["style","font-weight:500"]],"k":[{"t":"x","v":"Воркшоп «Глобальный план»"}]},{"t":"el","tag":"span","a":[["style","font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"10 января, 6 часов живой работы"}]}]}]}]}],[{"t":"if","e":"active","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:22px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:8px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["role","group"],["aria-label","Валюта"],["style","align-self:flex-start;display:flex;gap:4px;padding:4px;margin-bottom:6px;border:1px solid #d6d6d6;border-radius:999px"]],"k":[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"Ориентир доплаты"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(38px,6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap"]],"k":[{"t":"s","v":"{{ topUp }}"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A;text-wrap:pretty"]],"k":[{"t":"s","v":"Цена года для участников потока: {{ total }}. Менеджер проверит ваш заказ и подтвердит точную доплату."}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:10px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","{{ managerHref }}"],["style","padding:19px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:18px;font-weight:600;text-decoration:none"],["class","dc-hv2"],["target","_blank"],["rel","noopener noreferrer"]],"k":[{"t":"x","v":"Оформить через менеджера"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","{{ quarterlyHref }}"],["style","padding:15px;border:1.5px solid #d6d6d6;color:#0E0E0E;border-radius:16px;text-align:center;font-size:16px;font-weight:500;text-decoration:none"],["class","dc-hv3"]],"k":[{"t":"x","v":"Нет, спасибо, остаюсь с курсом"}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","text-align:center;font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"Разовый платеж, без автосписаний · 14 дней на возврат"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[{"t":"if","e":"expired","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:14px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:17px;line-height:1.45;font-weight:500"]],"k":[{"t":"x","v":"Срок предложения закончился."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A"]],"k":[{"t":"x","v":"Курс остается вашим. Лаборатория откроется в следующий набор по обычной цене. Если есть вопросы, напишите "},{"t":"el","tag":"a","a":[["href","https://t.me/vitaliybuzhancom"],["target","_blank"],["rel","noopener noreferrer"]],"k":[{"t":"x","v":"менеджеру в Телеграм"}]},{"t":"x","v":"."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"a","a":[["href","https://vitaliybuzhan.xl.ru/"],["style","padding:16px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:16px;font-weight:600;text-decoration:none"],["class","dc-hv4"]],"k":[{"t":"x","v":"Перейти к курсу"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}]],"binds":[{"a":[],"text":"Виталий о Лаборатории · {{ videoLength }}"}]};
+const SPEC = {"props":{"tariff":"course","stage":"auto","expired":false,"videoLength":"4 мин"},"regions":[[{"t":"if","e":"showWorkshop","k":[{"t":"el","tag":"li","a":[["style","display:flex;gap:12px;align-items:flex-start"]],"k":[{"t":"el","tag":"span","a":[["aria-hidden","true"],["style","flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#FFE7D6;color:#C25E14;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700"]],"k":[{"t":"x","v":"✓"}]},{"t":"el","tag":"span","a":[["style","display:flex;flex-direction:column;gap:2px"]],"k":[{"t":"el","tag":"span","a":[["style","font-weight:500"]],"k":[{"t":"x","v":"Воркшоп «Глобальный план»"}]},{"t":"el","tag":"span","a":[["style","font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"10 января, 6 часов живой работы"}]}]}]}]}],[{"t":"if","e":"active","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:22px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:8px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["role","group"],["aria-label","Валюта"],["style","align-self:flex-start;display:flex;gap:4px;padding:4px;margin-bottom:6px;border:1px solid #d6d6d6;border-radius:999px"]],"k":[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"Ориентир доплаты"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(38px,6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap"]],"k":[{"t":"s","v":"{{ topUp }}"}]},{"t":"if","e":"discounted","k":[{"t":"el","tag":"p","a":[["style","font-size:15px;line-height:1.45;color:#4A4A4A;margin:2px 0 0"]],"k":[{"t":"s","v":"После повышения доплата: {{ nextTopUp }}. Полная цена года: {{ full }}."}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A;text-wrap:pretty"]],"k":[{"t":"s","v":"Полная цена года сейчас: {{ total }}. Точную доплату и срок скидки менеджер сверит по вашему заказу."}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n\n          "},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:10px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","{{ managerHref }}"],["style","padding:19px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:18px;font-weight:600;text-decoration:none"],["class","dc-hv2"],["target","_blank"],["rel","noopener noreferrer"]],"k":[{"t":"x","v":"Оформить через менеджера"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","{{ quarterlyHref }}"],["style","padding:15px;border:1.5px solid #d6d6d6;color:#0E0E0E;border-radius:16px;text-align:center;font-size:16px;font-weight:500;text-decoration:none"],["class","dc-hv3"]],"k":[{"t":"x","v":"Нет, спасибо, остаюсь с курсом"}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","text-align:center;font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"Разовый платеж, без автосписаний · 14 дней на возврат"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[]],"binds":[{"a":[],"text":"Виталий о Лаборатории · {{ videoLength }}"}]};
 const FONTS = ["https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap"];
 let __doc;
 // Цены курса по этапам — как на лендинге. Итог за Лабораторию для участников потока — как $299.
@@ -158,7 +158,7 @@ function managerOfferHref(t, term, cur) {
   const currency = cur === 'kzt' ? 'тенге' : 'рубли';
   const msg = 'Здравствуйте! Я уже оплатил(а) «Антихрупкое планирование». ' + course +
     ' Хочу оформить Лабораторию ' + term + '. Валюта для оплаты: ' + currency +
-    '. Проверьте, пожалуйста, мой заказ и условия предложения.';
+    '. Проверьте, пожалуйста, дату подтвержденной оплаты заказа и примените цену по сроку 48 часов.';
   return 'https://t.me/vitaliybuzhancom?text=' + encodeURIComponent(msg);
 }
 function readOfferQuery() {
@@ -169,7 +169,7 @@ function readOfferQuery() {
     t: t === 'course' || t === 'ws' ? t : null,
     cur: cur === 'rub' || cur === 'kzt' ? cur : null,
     stage: /^[123]$/.test(stage ?? '') ? Number(stage) - 1 : null,
-    paid: Number.isFinite(ms) && ms > 0 && ms <= Date.now() ? ms : null
+    paid: Number.isFinite(ms) && ms >= Date.UTC(2026, 10, 28) && ms <= Date.now() ? ms : null
   };
 }
 function quarterlyOfferHref(q, cur) {
@@ -181,7 +181,7 @@ function quarterlyOfferHref(q, cur) {
 }
 
 class Component extends DCLogic {
-  state = { now: Date.now(), opened: firstOfferVisit(Date.now()), cur: readOfferQuery().cur ?? Component.detectCur(), q: readOfferQuery() };
+  state = { now: Date.now(), opened: readOfferQuery().paid ?? firstOfferVisit(Date.now()), cur: readOfferQuery().cur ?? Component.detectCur(), q: readOfferQuery() };
   // Валюта по умолчанию: тенге для часовых поясов Казахстана, рубли для остальных
   static detectCur() {
     let tz = '';
@@ -191,7 +191,7 @@ class Component extends DCLogic {
   renderVals() {
     const q = this.state.q, now = this.state.now;
     const tariff = q.t === 'ws' || q.t === 'course' ? q.t : (this.props.tariff ?? 'course');
-    const paid = q.paid ?? now;
+    const paid = q.paid ?? this.state.opened;
     const ends = [new Date('2026-12-18T00:00:00+03:00').getTime(), new Date('2027-01-01T00:00:00+03:00').getTime()];
     const st = this.props.stage ?? 'auto';
     const stage = q.stage ?? (st !== 'auto' ? Number(st) : paid < ends[0] ? 0 : paid < ends[1] ? 1 : 2);
@@ -205,13 +205,14 @@ class Component extends DCLogic {
     }));
     return {
       curBtns,
-      active: !expired,
-      expired,
+      active: true,
+      discounted: !expired,
       managerHref: managerOfferHref(q.t, 'на год', cur),
       quarterlyHref: quarterlyOfferHref(q, cur),
       showWorkshop: tariff === 'course',
-      topUp: money(P.total - P[tariff][stage]),
-      total: money(P.total),
+      topUp: money((expired ? P.full : P.total) - P[tariff][stage]),
+      nextTopUp: money(P.full - P[tariff][stage]),
+      total: money(expired ? P.full : P.total),
       full: money(P.full),
       videoLength: this.props.videoLength ?? '4 мин'
     };
@@ -327,15 +328,17 @@ export default function init(root, host) {
   const timer = root.querySelector('[data-offer-countdown]');
   const hint = root.querySelector('[data-offer-countdown-hint]');
   const digits = root.querySelector('[data-offer-countdown-digits]');
-  if (timer && hint && digits && !comp.props.expired) {
+  if (timer && hint && digits) {
+    const heading = timer.querySelector('[data-offer-countdown-label]') ?? Array.from(timer.querySelectorAll('span,div,strong')).find(el => !el.children.length && /осталось|законч|предложен|спеццен/i.test(el.textContent));
+    if (heading) heading.textContent = comp.state.q.paid === null ? 'Ориентир до повышения цены' : 'До повышения цены';
     const deadline = comp.state.opened + OFFER_WINDOW_MS;
     const tick = () => {
       const now = Date.now(), remaining = deadline - now;
-      if (remaining <= 0) {
+      if (remaining <= 0 || comp.props.expired) {
         clearInterval(comp.t);
         timer.hidden = true;
         hint.hidden = false;
-        hint.textContent = 'Срок предложения закончился';
+        hint.textContent = 'Действует новая цена. Оформление доступно.';
         comp.setState({ now });
         return;
       }
@@ -343,10 +346,10 @@ export default function init(root, host) {
       timer.hidden = false;
       hint.hidden = true;
     };
-    comp.t = setInterval(tick, 1000);
+    comp.t = setInterval(tick, 250);
     tick();
   } else if (hint && comp.props.expired) {
-    hint.textContent = 'Срок предложения закончился';
+    hint.textContent = 'Действует новая цена. Оформление доступно.';
   }
   return comp;
 }
