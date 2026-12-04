@@ -122,7 +122,7 @@ class DCLogic {
   }
 }
 
-const SPEC = {"props":{"expired":false},"regions":[[{"t":"if","e":"active","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:22px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:8px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["role","group"],["aria-label","Валюта"],["style","align-self:flex-start;display:flex;gap:4px;padding:4px;margin-bottom:6px;border:1px solid #d6d6d6;border-radius:999px"]],"k":[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"За 3 месяца"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["data-oto-clock",""],["style","font-size:16px;font-weight:600;text-align:center;color:#4A4A4A;margin:5px 0"]],"k":[{"t":"s","v":""}]},{"t":"el","tag":"span","a":[["style","font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(38px,6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap"]],"k":[{"t":"s","v":"{{ price }}"}]},{"t":"if","e":"discounted","k":[{"t":"el","tag":"p","a":[["style","font-size:15px;line-height:1.45;color:#4A4A4A;margin:2px 0 0"]],"k":[{"t":"s","v":"После повышения: {{ full }}."}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A;text-wrap:pretty"]],"k":[{"t":"x","v":"Летний большой воркшоп в 3 месяца не входит, он только в годовой Лаборатории."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:15px;line-height:1.45;color:#4A4A4A"]],"k":[{"t":"s","v":"Точную цену и срок скидки менеджер сверит по вашему заказу."}]}]},{"t":"x","v":"\n\n          "},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:10px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","{{ managerHref }}"],["style","padding:19px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:18px;font-weight:600;text-decoration:none"],["class","dc-hv1"],["target","_blank"],["rel","noopener noreferrer"]],"k":[{"t":"x","v":"Оформить через менеджера"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","https://vitaliybuzhan.xl.ru/"],["style","padding:15px;border:1.5px solid #d6d6d6;color:#0E0E0E;border-radius:16px;text-align:center;font-size:16px;font-weight:500;text-decoration:none"],["class","dc-hv2"]],"k":[{"t":"x","v":"Нет, спасибо, остаюсь с курсом"}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","text-align:center;font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"Разовый платеж, без автосписаний · 14 дней на возврат"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[],[{"t":"if","e":"showWorkshop","k":[{"t":"el","tag":"p","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"Воркшоп «Глобальный план» 10 января входит, если на эту дату действует доступ в Лабораторию."}]}]}]],"binds":[]};
+const SPEC = {"props":{"expired":false},"regions":[[{"t":"if","e":"active","k":[{"t":"x","v":"\n        "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:22px"]],"k":[{"t":"x","v":"\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:8px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["role","group"],["aria-label","Валюта"],["style","align-self:flex-start;display:flex;gap:4px;padding:4px;margin-bottom:6px;border:1px solid #d6d6d6;border-radius:999px"]],"k":[{"t":"for","e":"curBtns","as":"c","k":[{"t":"el","tag":"button","a":[["type","button"],["onClick","{{ c.pick }}"],["aria-pressed","{{ c.on }}"],["style","{{ c.style }}"]],"k":[{"t":"s","v":"{{ c.label }}"}]}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"span","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"За 3 месяца"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"div","a":[["data-oto-clock",""],["style","font-size:16px;font-weight:600;text-align:center;color:#4A4A4A;margin:5px 0"]],"k":[{"t":"s","v":""}]},{"t":"el","tag":"span","a":[["style","font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(38px,6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap"]],"k":[{"t":"s","v":"{{ price }}"}]},{"t":"if","e":"discounted","k":[{"t":"el","tag":"p","a":[["style","font-size:15px;line-height:1.45;color:#4A4A4A;margin:2px 0 0"]],"k":[{"t":"s","v":"После повышения: {{ full }}."}]}]},{"t":"x","v":"\n            "},{"t":"el","tag":"p","a":[["style","font-size:16px;line-height:1.45;color:#4A4A4A;text-wrap:pretty"]],"k":[{"t":"x","v":"Летний большой воркшоп в 3 месяца не входит, он только в годовой Лаборатории."}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","font-size:15px;line-height:1.45;color:#4A4A4A"]],"k":[{"t":"s","v":"Менеджер сверит ваш заказ и подтвердит цену."}]}]},{"t":"x","v":"\n\n          "},{"t":"x","v":"\n\n          "},{"t":"el","tag":"div","a":[["style","display:flex;flex-direction:column;gap:10px"]],"k":[{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","{{ managerHref }}"],["style","padding:19px;background:#0E0E0E;color:#fff;border-radius:16px;text-align:center;font-size:18px;font-weight:600;text-decoration:none"],["class","dc-hv1"],["target","_blank"],["rel","noopener noreferrer"]],"k":[{"t":"x","v":"Оформить через менеджера"}]},{"t":"x","v":"\n            "},{"t":"el","tag":"a","a":[["href","https://vitaliybuzhan.xl.ru/"],["style","padding:15px;border:1.5px solid #d6d6d6;color:#0E0E0E;border-radius:16px;text-align:center;font-size:16px;font-weight:500;text-decoration:none"],["class","dc-hv2"]],"k":[{"t":"x","v":"Нет, спасибо, остаюсь с курсом"}]},{"t":"x","v":"\n          "}]},{"t":"x","v":"\n          "},{"t":"el","tag":"p","a":[["style","text-align:center;font-size:14px;color:#4A4A4A"]],"k":[{"t":"x","v":"Разовый платеж, без автосписаний · 14 дней на возврат"}]},{"t":"x","v":"\n        "}]},{"t":"x","v":"\n      "}]}],[],[{"t":"if","e":"showWorkshop","k":[{"t":"el","tag":"p","a":[["style","font-size:15px;color:#4A4A4A"]],"k":[{"t":"x","v":"Воркшоп «Глобальный план» 10 января входит, если на эту дату действует доступ в Лабораторию."}]}]}]],"binds":[]};
 const FONTS = ["https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap"];
 let __doc;
 // Пилотная цена Лаборатории на 3 месяца из Prodamus XL — 38 400 ₸. Рубли — пересчет на утверждении.
@@ -147,12 +147,13 @@ function firstOfferVisit(now) {
 }
 
 const TARIFF_NAMES = { course: '«Курс»', ws: '«Курс + Воркшоп»' };
-function managerOfferHref(t, term, cur) {
+function managerOfferHref(t, term, cur, expired) {
   const course = TARIFF_NAMES[t] ? 'Мой тариф: ' + TARIFF_NAMES[t] + '.' : 'Проверьте, пожалуйста, мой тариф.';
   const currency = cur === 'kzt' ? 'тенге' : 'рубли';
   const msg = 'Здравствуйте! Я уже оплатил(а) «Антихрупкое планирование». ' + course +
     ' Хочу оформить Лабораторию ' + term + '. Валюта для оплаты: ' + currency +
-    '. Проверьте, пожалуйста, дату подтвержденной оплаты заказа и примените цену по сроку 48 часов.';
+    '. На странице сейчас ' + (expired ? 'цена после повышения' : 'цена первых 48 часов') +
+    '. Проверьте, пожалуйста, мой заказ и подтвердите сумму.';
   return 'https://t.me/vitaliybuzhancom?text=' + encodeURIComponent(msg);
 }
 function readOfferQuery() {
@@ -168,7 +169,7 @@ function readOfferQuery() {
 }
 
 class Component extends DCLogic {
-  state = { now: Date.now(), opened: readOfferQuery().paid ?? firstOfferVisit(Date.now()), cur: readOfferQuery().cur ?? Component.detectCur(), q: readOfferQuery() };
+  state = { now: Date.now(), opened: firstOfferVisit(Date.now()), cur: readOfferQuery().cur ?? Component.detectCur(), q: readOfferQuery() };
   // Валюта по умолчанию: тенге для часовых поясов Казахстана, рубли для остальных
   static detectCur() {
     let tz = '';
@@ -191,7 +192,7 @@ class Component extends DCLogic {
       active: true,
       discounted: !expired,
       showWorkshop: q.t === "course",
-      managerHref: managerOfferHref(q.t, 'на 3 месяца', cur),
+      managerHref: managerOfferHref(q.t, 'на 3 месяца', cur, expired),
       price: money(expired ? P.full : P.price),
       full: money(P.full)
     };
@@ -232,7 +233,7 @@ export default function init(root, host) {
     const sec = Math.max(0, Math.ceil(remaining / 1000));
     const time = [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60]
       .map(n => String(n).padStart(2, '0')).join(':');
-    const line = next ? 'Действует новая цена. Оформление доступно.' : (comp.state.q.paid === null ? 'Ориентир до повышения цены: ' : 'До повышения цены: ') + time;
+    const line = next ? 'Действует новая цена. Оформление доступно.' : 'До повышения цены: ' + time;
     if (clock.textContent !== line) clock.textContent = line;
   };
   const id = setInterval(tick, 250);
