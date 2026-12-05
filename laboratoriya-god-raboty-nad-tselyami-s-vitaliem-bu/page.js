@@ -8,7 +8,7 @@ const CONFIG = {
   SEATS_LEFT: 194,                        // запасное значение, если seats.json не загрузился (6 занято: 5 вручную + 1 оплата, 20.10.2026)
   SEATS_URL: 'https://vitaliybuzhan-sudo.github.io/pages/laboratoriya-god-raboty-nad-tselyami-s-vitaliem-bu/seats.json',
   CHECKOUT_URL: 'https://vitaliybuzhan.ru/laboratoriya-oplata', // оплата «Лаборатория — год» в Prodamus XL (refs.labPayUrl)
-  REMINDER_URL: 'https://vitaliybuzhan.kz/b/107335/103107', // Telegram-бот №107335: напоминание об открытии набора 21.10 12:00 МСК (решение Виталия 15.10)
+  REMINDER_URL: 'https://vitaliybuzhan.ru/b/107335/103107', // Telegram-бот №107335: напоминание об открытии набора 21.10 12:00 МСК (решение Виталия 15.10)
   MANAGER_URL: 'https://t.me/vitaliybuzhancom' // менеджер в Telegram (Справочник студии)
 };
 
