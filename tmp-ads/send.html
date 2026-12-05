@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>relay</title></head>
+<body>relay
+<script>
+const files = [
+  "ap_01_live_post_1080x1350.jpg","ap_01_live_story_1080x1920.jpg",
+  "ap_02_note_post_1080x1350.jpg","ap_02_note_story_1080x1920.jpg",
+  "ap_03_chart_post_1080x1350.jpg","ap_03_chart_story_1080x1920.jpg",
+  "ap_04_1200_post_1080x1350.jpg","ap_04_1200_story_1080x1920.jpg"
+];
+(async () => {
+  const out = [];
+  for (const f of files) {
+    const r = await fetch(f + "?v=" + Date.now());
+    out.push({ name: f, buf: await r.arrayBuffer() });
+  }
+  if (window.opener) window.opener.postMessage({ type: "ap-files", files: out }, "https://adsmanager.facebook.com");
+  document.body.textContent = "sent " + out.length;
+})();
+</script>
+</body></html>
