@@ -14,7 +14,7 @@ const files = [
     const r = await fetch(f + "?v=" + Date.now());
     out.push({ name: f, buf: await r.arrayBuffer() });
   }
-  if (window.opener) window.opener.postMessage({ type: "ap-files", files: out }, "https://adsmanager.facebook.com");
+  const msg = { type: "ap-files", files: out }; if (window.opener) window.opener.postMessage(msg, "https://adsmanager.facebook.com"); if (window.parent !== window) window.parent.postMessage(msg, "https://adsmanager.facebook.com");
   document.body.textContent = "sent " + out.length;
 })();
 </script>
