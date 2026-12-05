@@ -27,7 +27,7 @@ export default function (root) {
   let mode = '';
   const tick = () => {
     const now = Date.now();
-    if (now >= END) { if (mode !== 'after') { mode = 'after'; timers.forEach(t => t.innerHTML = note('Эфир прошёл. Запись появится на этой странице сразу после эфира или на следующий день.')) } return }
+    if (now >= END) { if (mode !== 'after') { mode = 'after'; timers.forEach(t => t.innerHTML = note('Эфир завершился. Запись готова. Ссылка предназначена для тех, кто зарегистрировался на вебинар.')) } return }
     if (now >= START) { if (mode !== 'live') { mode = 'live'; timers.forEach(t => t.innerHTML = note('Эфир идёт прямо сейчас.')) } return }
     let s = Math.floor((START - now) / 1000);
     const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
