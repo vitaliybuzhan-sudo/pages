@@ -241,12 +241,19 @@ function clockAt(now, props) {
 }
 
 class Component extends DCLogic {
-  state = { rvFilter: 'all', rvLimit: 12, rvOpen: {}, cur: Component.detectCur() };
-  // Валюта по умолчанию: тенге для часовых поясов Казахстана, рубли для всех остальных
-  static detectCur() {
-    let tz = '';
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    return ['Asia/Almaty', 'Asia/Qostanay', 'Asia/Aqtobe', 'Asia/Aqtau', 'Asia/Atyrau', 'Asia/Oral', 'Asia/Qyzylorda'].indexOf(tz) >= 0 ? 'kzt' : 'rub';
+  state = { rvFilter: 'all', rvLimit: 12, rvOpen: {}, cur: Component.detectCur(), paymentRegion: Component.detectPaymentRegion() };
+  static timeZone() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; }
+  }
+  static detectCur(tz = Component.timeZone()) {
+    return ['Asia/Almaty', 'Asia/Qostanay', 'Asia/Aqtobe', 'Asia/Aqtau', 'Asia/Atyrau', 'Asia/Oral', 'Asia/Qyzylorda', 'Asia/Bishkek', 'Asia/Tashkent', 'Asia/Samarkand'].includes(tz) ? 'kzt' : 'rub';
+  }
+  // Only a presentation hint: both checkout routes always remain available.
+  static detectPaymentRegion(tz = Component.timeZone()) {
+    const ru = new Set(['Europe/Kaliningrad', 'Europe/Moscow', 'Europe/Kirov', 'Europe/Astrakhan', 'Europe/Volgograd', 'Europe/Samara', 'Europe/Saratov', 'Europe/Ulyanovsk', 'Asia/Yekaterinburg', 'Asia/Omsk', 'Asia/Novosibirsk', 'Asia/Barnaul', 'Asia/Tomsk', 'Asia/Novokuznetsk', 'Asia/Krasnoyarsk', 'Asia/Irkutsk', 'Asia/Chita', 'Asia/Yakutsk', 'Asia/Khandyga', 'Asia/Vladivostok', 'Asia/Ust-Nera', 'Asia/Magadan', 'Asia/Sakhalin', 'Asia/Srednekolymsk', 'Asia/Kamchatka', 'Asia/Anadyr', 'W-SU']);
+    if (ru.has(tz)) return 'ru';
+    if (/^(?:Africa|America|Antarctica|Asia|Atlantic|Australia|Europe|Indian|Pacific)\//.test(tz) && !['Europe/Simferopol', 'Atlantic/Jan_Mayen'].includes(tz)) return 'world';
+    return null;
   }
   componentDidMount() {
     this.t = setInterval(this.__tick, 1000);
@@ -326,6 +333,8 @@ class Component extends DCLogic {
     const payBase = 'padding:16px 24px;border-radius:14px;text-align:center;font-size:16px;font-weight:600;text-decoration:none;transition:background .2s ease,box-shadow .2s ease;';
     const payMain = payBase + 'order:0;background:#FF9E59;color:#0E0E0E;box-shadow:none;';
     const payAlt = payBase + 'order:1;background:transparent;color:#0E0E0E;box-shadow:inset 0 0 0 1.5px rgba(14,14,14,.55);';
+    const payNeutral = payBase + 'order:0;background:transparent;color:#0E0E0E;box-shadow:inset 0 0 0 1.5px rgba(14,14,14,.55);';
+    const paymentRegion = this.state.paymentRegion;
     const isRub = cur === 'rub';
     const steps = [
       { name: 'Ранняя цена', period: 'до 17 декабря', short: 'до 17 декабря' },
@@ -398,7 +407,7 @@ class Component extends DCLogic {
     for (const [key, tier, region] of [['courseWorld','course','world'],['courseRu','course','ru'],['workshopWorld','workshop','world'],['workshopRu','workshop','ru']]) {
       const url = checkoutAt(now, tier, region);
       checkoutLinks[key + 'Url'] = url ?? '#';
-      checkoutLinks[key + 'Style'] = url ? (!ruReady || !worldReady || (region === 'ru') === isRub ? payMain : payAlt) : 'display:none!important';
+      checkoutLinks[key + 'Style'] = url ? (!ruReady || !worldReady || region === paymentRegion ? payMain : paymentRegion ? payAlt : payNeutral) : 'display:none!important';
     }
     return {
       ...checkoutLinks,
