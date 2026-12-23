@@ -1,6 +1,0 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title></head><body>relay
-<script>
-const files=[];for(const k of ["drawer","bin","cal","face","notes"])for(const s of ["post","story"])files.push(`ap2_${k}_${s}.jpg`);
-(async()=>{const out=[];for(const f of files){const r=await fetch(f+"?v="+Date.now());if(!r.ok){document.body.textContent="fail "+f;return}out.push({name:f,buf:await r.arrayBuffer()})}
-if(window.parent!==window)window.parent.postMessage({type:"ap-files",files:out},"https://adsmanager.facebook.com");document.body.textContent="sent "+out.length})();
-</script></body></html>
